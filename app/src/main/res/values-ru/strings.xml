@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start_monitoring">Начать</string>
+    <string name="stop_monitoring">Остановить</string>
+    <string name="total_usage">Общий расход</string>
+    <string name="session_time">Время сессии</string>
+
+    <string name="nav_home">Главная</string>
+    <string name="nav_logs">Журнал</string>
+    <string name="nav_tunnel">Тоннель</string>
+    <string name="nav_settings">Настройки</string>
+
+    <string name="settings_title">Настройки</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_language">Язык</string>
+    <string name="settings_privacy_policy">Политика конфиденциальности</string>
+    <string name="settings_donate">Поддержать разработчика</string>
+    <string name="settings_history">История</string>
+    <string name="settings_capture_packets">Захватывать пакеты при мониторинге</string>
+    <string name="settings_capture_packets_desc">Записывает подробный сетевой трафик — отправленный и полученный для каждого приложения — вместо одних только общих объёмов. Требуется разрешение VPN; при включении может снижаться скорость соединения, поэтому функция отключена по умолчанию. Включите её перед нажатием «Начать» на главном экране.</string>
+    <string name="capture_notification_text">Идёт захват пакетов</string>
+    <string name="capture_vpn_session_name">%1$s Захват мониторинга</string>
+    <string name="capture_conflict_tunnel">Тоннель сейчас блокирует приложения. Сначала отключите тоннель — Android допускает только одно VPN-подключение одновременно.</string>
+    <string name="tunnel_conflict_capture">На главном экране сейчас идёт захват пакетов. Сначала остановите мониторинг — Android допускает только одно VPN-подключение одновременно.</string>
+    <string name="splash_loading">Загрузка\u2026</string>
+    <string name="version_format">v%1$s</string>
+
+    <string name="log_title">Журнал</string>
+    <string name="log_empty">Пакетов пока нет. Включите тоннель (и «Захват пакетов» в настройках), чтобы увидеть здесь заблокированный трафик.</string>
+    <string name="log_no_matches">Нет пакетов, соответствующих запросу.</string>
+    <string name="log_search_hint">Поиск по приложению, протоколу или адресу</string>
+    <string name="log_direction_sent">Отправлено</string>
+    <string name="log_direction_received">Получено</string>
+    <string name="log_direction_blocked">Заблокировано</string>
+    <string name="log_direction_with_app">%1$s \u2022 %2$s</string>
+    <string name="log_field_source">Источник: %1$s</string>
+    <string name="log_field_destination">Назначение: %1$s</string>
+    <string name="log_field_protocol">Протокол: %1$s</string>
+    <string name="log_field_ip_version">Версия IP: %1$s</string>
+    <string name="log_field_direction">Направление: %1$s</string>
+    <string name="log_field_size">Размер: %1$s</string>
+    <string name="log_field_app">Приложение: %1$s</string>
+    <string name="log_field_time">Время: %1$s</string>
+    <string name="unknown">Неизвестно</string>
+    <string name="unknown_source_destination">Неизвестный источник/назначение</string>
+    <string name="bytes_format">%1$d байт</string>
+    <string name="direction_sent_detail">Отправлено (устройство \u2192 назначение)</string>
+    <string name="direction_received_detail">Получено (назначение \u2192 устройство)</string>
+    <string name="direction_blocked_detail">Заблокировано (не покинуло устройство)</string>
+
+    <string name="tunnel_title">Тоннель</string>
+    <string name="tunnel_subtitle">Блокировать доступ к интернету для выбранных приложений</string>
+    <string name="tunnel_start">Запустить тоннель</string>
+    <string name="tunnel_stop">Остановить тоннель</string>
+    <string name="tunnel_vpn_notice">Тоннель использует локальный VPN-интерфейс Android, чтобы блокировать выбранные приложения. Android допускает только одно активное VPN-подключение, поэтому пока тоннель включён, другие VPN-приложения будут приостановлены. Отключите тоннель, чтобы использовать другое VPN-приложение.</string>
+    <string name="tunnel_search_hint">Поиск приложений</string>
+
+    <string name="permission_usage_access_title">Нужен доступ к статистике использования</string>
+    <string name="permission_usage_access_body">Wirecat нужен доступ к статистике использования, чтобы читать объём данных каждого приложения. Включите его для Wirecat на следующем экране.</string>
+    <string name="permission_notifications_title">Уведомления</string>
+    <string name="permission_notifications_body">Wirecat показывает постоянное уведомление во время мониторинга, как требует Android.</string>
+    <string name="grant_permission">Разрешить</string>
+    <string name="not_now">Не сейчас</string>
+    <string name="no_network_message">Подключитесь к Wi-Fi или мобильному интернету перед началом мониторинга.</string>
+    <string name="status_monitoring">Мониторинг</string>
+    <string name="status_idle">Ожидание</string>
+    <string name="status_with_capture">%1$s \u2022 Захват пакетов</string>
+    <string name="session_time_format">Сессия: %1$s</string>
+    <string name="home_per_app_usage">Расход по приложениям</string>
+    <string name="home_start_hint">Нажмите «Начать», чтобы отслеживать расход данных</string>
+    <string name="live_traffic_title">Трафик в реальном времени</string>
+    <string name="live_traffic_window">окно 30 с</string>
+    <string name="traffic_download">Скачивание</string>
+    <string name="traffic_upload">Отправка</string>
+    <string name="traffic_peak_download">Пик скачивания (%1$s)</string>
+    <string name="traffic_idle_hint">Запустите мониторинг, чтобы увидеть трафик</string>
+    <string name="traffic_waiting_hint">Ожидание данных о трафике</string>
+    <string name="traffic_axis_now">Сейчас</string>
+    <string name="traffic_tooltip_download">Скачивание: %1$s</string>
+    <string name="traffic_tooltip_upload">Отправка: %1$s</string>
+    <string name="traffic_tooltip_time">Время: %1$s</string>
+    <string name="monitor_notification_text">Мониторинг \u2022 %1$s</string>
+    <string name="monitor_channel_name">Мониторинг</string>
+    <string name="tunnel_channel_name">Тоннель</string>
+    <string name="capture_channel_name">Захват пакетов</string>
+    <string name="usage_percent_lt_one">&lt;1%</string>
+    <string name="usage_percent_format">%1$d%%</string>
+    <string name="usage_summary_format">%1$s \u2022 %2$s</string>
+
+    <string name="history_title">История</string>
+    <string name="history_empty">Сохранённых сессий пока нет.</string>
+    <string name="history_delete_one">Удалить сессию</string>
+    <string name="history_delete_one_confirm">Удалить эту сохранённую сессию и её журналы? Это действие нельзя отменить.</string>
+    <string name="history_delete_all">Удалить всю историю</string>
+    <string name="history_delete_all_confirm">Удалить все сохранённые сессии и их журналы? Это действие нельзя отменить.</string>
+    <string name="history_delete_confirm_yes">Удалить</string>
+    <string name="history_tab_data">Расход данных</string>
+    <string name="history_tab_logs">Журнал</string>
+    <string name="history_no_packets_monitor">Для этой сессии нет журнала пакетов — мониторинг отслеживает расход данных, а не отдельные пакеты. Используйте тоннель с включённым захватом пакетов, чтобы записывать пакеты.</string>
+    <string name="history_no_packets_tunnel">Для этой сессии пакеты не записывались — захват пакетов был отключён в настройках во время её работы.</string>
+    <string name="history_type_tunnel">ТОННЕЛЬ</string>
+    <string name="history_type_monitor">МОНИТОР</string>
+    <string name="history_packets_blocked">%1$d пакетов заблокировано</string>
+    <string name="history_total_bytes">Всего: %1$s</string>
+    <string name="history_summary_full">%1$s \u2022 Длительность: %2$s \u2022 Записано пакетов: %3$d</string>
+    <string name="history_summary_detail">%1$s \u2022 Длительность: %2$s</string>
+
+    <string name="privacy_policy_title">Политика конфиденциальности</string>
+    <string name="privacy_policy_body">Wirecat полностью работает на вашем устройстве.\n\nМониторинг расхода данных: расход данных по приложениям считывается через встроенные API доступа к статистике использования Android и никуда не передаётся.\n\nТоннель и захват пакетов: при включении тоннеля или параметра \"Захватывать пакеты при мониторинге\" Wirecat создаёт локальный VPN-интерфейс исключительно для просмотра и, в случае тоннеля, блокировки трафика на вашем устройстве — трафик никогда не маршрутизируется через внешний сервер, а содержимое пакетов не читается и не сохраняется, только метаданные: протокол, размер, время и приложение-источник.\n\nХранение: история сессий и журналы пакетов сохраняются в локальной базе данных в приватном хранилище приложения на вашем устройстве. Ничего не синхронизируется и не резервируется на серверы; вы можете в любой момент удалить часть или всё на экране \"История\".\n\nПожертвования: ссылка для поддержки открывает внешнюю страницу в браузере; Wirecat не участвует в ней и не видит информацию, которую вы там указываете.\n\nКроме ссылки для поддержки, которую вы решите открыть, Wirecat не устанавливает других сетевых соединений и не собирает, не передаёт и не продаёт ваши персональные данные.</string>
+</resources>

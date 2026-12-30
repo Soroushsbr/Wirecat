@@ -63,7 +63,7 @@ class MonitorCaptureVpnService : VpnService() {
         if (vpnInterface != null) return
 
         val builder = Builder()
-            .setSession(getString(R.string.app_name) + " Monitor Capture")
+            .setSession(getString(R.string.capture_vpn_session_name, getString(R.string.app_name)))
             .addAddress(TUN_ADDRESS, 32)
             .addRoute("0.0.0.0", 0)
             .addDnsServer("8.8.8.8")

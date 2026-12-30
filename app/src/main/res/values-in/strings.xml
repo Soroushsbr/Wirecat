@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start_monitoring">Mulai</string>
+    <string name="stop_monitoring">Berhenti</string>
+    <string name="total_usage">Total penggunaan</string>
+    <string name="session_time">Waktu sesi</string>
+
+    <string name="nav_home">Beranda</string>
+    <string name="nav_logs">Log</string>
+    <string name="nav_tunnel">Tunnel</string>
+    <string name="nav_settings">Pengaturan</string>
+
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_dark">Gelap</string>
+    <string name="settings_theme_light">Terang</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="settings_privacy_policy">Kebijakan privasi</string>
+    <string name="settings_donate">Dukung pengembang</string>
+    <string name="settings_history">Riwayat</string>
+    <string name="settings_capture_packets">Rekam paket saat pemantauan</string>
+    <string name="settings_capture_packets_desc">Merekam detail lalu lintas jaringan - baik kirim maupun terima, untuk setiap aplikasi - alih-alih hanya total penggunaan. Memerlukan izin VPN dan dapat memperlambat koneksi saat aktif, jadi fitur ini nonaktif secara bawaan. Aktifkan sebelum menekan Mulai di layar Beranda.</string>
+    <string name="capture_notification_text">Perekaman paket berjalan</string>
+    <string name="capture_vpn_session_name">%1$s Perekaman Pemantauan</string>
+    <string name="capture_conflict_tunnel">Tunnel sedang memblokir aplikasi saat ini. Matikan Tunnel terlebih dahulu - Android hanya mengizinkan satu koneksi VPN dalam satu waktu.</string>
+    <string name="tunnel_conflict_capture">Perekaman paket sedang berjalan di layar Beranda. Hentikan pemantauan terlebih dahulu - Android hanya mengizinkan satu koneksi VPN dalam satu waktu.</string>
+    <string name="splash_loading">Memuat\u2026</string>
+    <string name="version_format">v%1$s</string>
+
+    <string name="log_title">Log</string>
+    <string name="log_empty">Belum ada paket. Aktifkan Tunnel (dengan Rekam paket aktif di Pengaturan) untuk melihat lalu lintas yang diblokir di sini.</string>
+    <string name="log_no_matches">Tidak ada paket yang cocok dengan pencarian Anda.</string>
+    <string name="log_search_hint">Cari berdasarkan aplikasi, protokol, atau alamat</string>
+    <string name="log_direction_sent">Terkirim</string>
+    <string name="log_direction_received">Diterima</string>
+    <string name="log_direction_blocked">Diblokir</string>
+    <string name="log_direction_with_app">%1$s \u2022 %2$s</string>
+    <string name="log_field_source">Sumber: %1$s</string>
+    <string name="log_field_destination">Tujuan: %1$s</string>
+    <string name="log_field_protocol">Protokol: %1$s</string>
+    <string name="log_field_ip_version">Versi IP: %1$s</string>
+    <string name="log_field_direction">Arah: %1$s</string>
+    <string name="log_field_size">Ukuran: %1$s</string>
+    <string name="log_field_app">Aplikasi: %1$s</string>
+    <string name="log_field_time">Waktu: %1$s</string>
+    <string name="unknown">Tidak diketahui</string>
+    <string name="unknown_source_destination">Sumber/tujuan tidak diketahui</string>
+    <string name="bytes_format">%1$d byte</string>
+    <string name="direction_sent_detail">Terkirim (perangkat \u2192 tujuan)</string>
+    <string name="direction_received_detail">Diterima (tujuan \u2192 perangkat)</string>
+    <string name="direction_blocked_detail">Diblokir (tidak pernah meninggalkan perangkat)</string>
+
+    <string name="tunnel_title">Tunnel</string>
+    <string name="tunnel_subtitle">Blokir akses internet untuk aplikasi terpilih</string>
+    <string name="tunnel_start">Mulai tunnel</string>
+    <string name="tunnel_stop">Hentikan tunnel</string>
+    <string name="tunnel_vpn_notice">Tunnel menggunakan antarmuka VPN lokal Android untuk memblokir aplikasi yang Anda pilih. Android hanya mengizinkan satu VPN aktif dalam satu waktu, jadi saat Tunnel aktif, aplikasi VPN lain akan dijeda. Matikan Tunnel untuk menggunakan aplikasi VPN lain.</string>
+    <string name="tunnel_search_hint">Cari aplikasi</string>
+
+    <string name="permission_usage_access_title">Akses penggunaan diperlukan</string>
+    <string name="permission_usage_access_body">Wirecat memerlukan izin Akses Penggunaan untuk membaca seberapa banyak data yang digunakan setiap aplikasi. Aktifkan izin tersebut untuk Wirecat di layar berikutnya.</string>
+    <string name="permission_notifications_title">Notifikasi</string>
+    <string name="permission_notifications_body">Wirecat menampilkan notifikasi tetap saat pemantauan berjalan, sesuai ketentuan Android.</string>
+    <string name="grant_permission">Berikan izin</string>
+    <string name="not_now">Nanti saja</string>
+    <string name="no_network_message">Hubungkan ke Wi-Fi atau data seluler sebelum memulai pemantauan.</string>
+    <string name="status_monitoring">Memantau</string>
+    <string name="status_idle">Siaga</string>
+    <string name="status_with_capture">%1$s \u2022 Merekam paket</string>
+    <string name="session_time_format">Sesi: %1$s</string>
+    <string name="home_per_app_usage">Penggunaan per aplikasi</string>
+    <string name="home_start_hint">Tekan Mulai untuk mulai memantau penggunaan data</string>
+    <string name="live_traffic_title">Trafik Langsung</string>
+    <string name="live_traffic_window">jendela 30 dtk</string>
+    <string name="traffic_download">Unduh</string>
+    <string name="traffic_upload">Unggah</string>
+    <string name="traffic_peak_download">Puncak Unduh (%1$s)</string>
+    <string name="traffic_idle_hint">Mulai pemantauan untuk melihat trafik langsung</string>
+    <string name="traffic_waiting_hint">Menunggu data trafik</string>
+    <string name="traffic_axis_now">Sekarang</string>
+    <string name="traffic_tooltip_download">Unduh: %1$s</string>
+    <string name="traffic_tooltip_upload">Unggah: %1$s</string>
+    <string name="traffic_tooltip_time">Waktu: %1$s</string>
+    <string name="monitor_notification_text">Pemantauan \u2022 %1$s</string>
+    <string name="monitor_channel_name">Pemantauan</string>
+    <string name="tunnel_channel_name">Tunnel</string>
+    <string name="capture_channel_name">Perekaman paket</string>
+    <string name="usage_percent_lt_one">&lt;1%</string>
+    <string name="usage_percent_format">%1$d%%</string>
+    <string name="usage_summary_format">%1$s \u2022 %2$s</string>
+
+    <string name="history_title">Riwayat</string>
+    <string name="history_empty">Belum ada sesi tersimpan.</string>
+    <string name="history_delete_one">Hapus sesi</string>
+    <string name="history_delete_one_confirm">Hapus sesi tersimpan ini beserta log-nya? Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="history_delete_all">Hapus semua riwayat</string>
+    <string name="history_delete_all_confirm">Hapus semua sesi tersimpan beserta log-nya? Tindakan ini tidak dapat dibatalkan.</string>
+    <string name="history_delete_confirm_yes">Hapus</string>
+    <string name="history_tab_data">Penggunaan data</string>
+    <string name="history_tab_logs">Log</string>
+    <string name="history_no_packets_monitor">Tidak ada log tingkat paket untuk sesi ini - Pemantauan melacak penggunaan data, bukan paket individual. Gunakan Tunnel dengan Rekam paket aktif untuk merekam log paket.</string>
+    <string name="history_no_packets_tunnel">Tidak ada paket yang dicatat untuk sesi ini - Rekam paket nonaktif di Pengaturan saat sesi berjalan.</string>
+    <string name="history_type_tunnel">TUNNEL</string>
+    <string name="history_type_monitor">PANTAU</string>
+    <string name="history_packets_blocked">%1$d paket diblokir</string>
+    <string name="history_total_bytes">Total: %1$s</string>
+    <string name="history_summary_full">%1$s \u2022 Durasi: %2$s \u2022 %3$d paket dicatat</string>
+    <string name="history_summary_detail">%1$s \u2022 Durasi: %2$s</string>
+
+    <string name="privacy_policy_title">Kebijakan privasi</string>
+    <string name="privacy_policy_body">Wirecat berjalan sepenuhnya di perangkat Anda.\n\nPemantauan penggunaan data: penggunaan data per aplikasi dibaca dari API akses penggunaan bawaan Android dan tidak pernah diunggah ke mana pun.\n\nTunnel dan perekaman paket: saat Anda mengaktifkan Tunnel atau opsi \"Rekam paket saat pemantauan,\" Wirecat membuat antarmuka VPN lokal semata-mata untuk melihat dan, untuk Tunnel, memblokir lalu lintas di perangkat Anda sendiri - tidak ada lalu lintas yang pernah dirutekan melalui server eksternal, dan isi paket tidak dibaca atau disimpan, hanya metadata seperti protokol, ukuran, waktu, dan aplikasi asalnya.\n\nPenyimpanan: riwayat sesi dan log paket disimpan dalam basis data lokal di penyimpanan privat aplikasi pada perangkat Anda. Tidak ada yang disinkronkan atau dicadangkan ke server mana pun, dan Anda dapat menghapus sebagian atau semuanya kapan saja dari layar Riwayat.\n\nDonasi: tautan donasi membuka halaman eksternal di peramban Anda; Wirecat tidak terlibat dan tidak melihat informasi apa pun yang Anda berikan di sana.\n\nSelain tautan donasi yang Anda pilih untuk dibuka, Wirecat tidak membuat koneksi jaringan lain dan tidak mengumpulkan, mengirimkan, atau menjual data pribadi Anda.</string>
+</resources>

@@ -15,6 +15,23 @@ import com.soroush.wirecat.util.PrefsManager
 
 class SettingsFragment : Fragment() {
 
+    private data class LanguageOption(val tag: String, val labelRes: Int)
+
+    private val languageOptions = listOf(
+        LanguageOption(LocaleUtils.LANGUAGE_ENGLISH, R.string.language_english),
+        LanguageOption(LocaleUtils.LANGUAGE_PERSIAN, R.string.language_persian),
+        LanguageOption(LocaleUtils.LANGUAGE_INDONESIAN, R.string.language_indonesian),
+        LanguageOption(LocaleUtils.LANGUAGE_SPANISH, R.string.language_spanish),
+        LanguageOption(LocaleUtils.LANGUAGE_CHINESE_SIMPLIFIED, R.string.language_chinese_simplified),
+        LanguageOption(LocaleUtils.LANGUAGE_ARABIC, R.string.language_arabic),
+        LanguageOption(LocaleUtils.LANGUAGE_PORTUGUESE_BRAZIL, R.string.language_portuguese_brazil),
+        LanguageOption(LocaleUtils.LANGUAGE_RUSSIAN, R.string.language_russian),
+        LanguageOption(LocaleUtils.LANGUAGE_FRENCH, R.string.language_french),
+        LanguageOption(LocaleUtils.LANGUAGE_GERMAN, R.string.language_german),
+        LanguageOption(LocaleUtils.LANGUAGE_HINDI, R.string.language_hindi),
+        LanguageOption(LocaleUtils.LANGUAGE_JAPANESE, R.string.language_japanese)
+    )
+
     private var _binding: FragmentSettingsBinding? = null
     private val binding get() = _binding!!
     private lateinit var prefs: PrefsManager
@@ -66,19 +83,20 @@ class SettingsFragment : Fragment() {
     }
 
     private fun updateLanguageLabel() {
-        val isPersian = LocaleUtils.currentLanguageTag(requireContext()) == LocaleUtils.LANGUAGE_PERSIAN
-        binding.textCurrentLanguage.text = getString(if (isPersian) R.string.language_persian else R.string.language_english)
+        val currentTag = LocaleUtils.currentLanguageTag(requireContext())
+        val option = languageOptions.firstOrNull { it.tag == currentTag } ?: languageOptions.first()
+        binding.textCurrentLanguage.text = getString(option.labelRes)
     }
 
     private fun showLanguagePicker() {
-        val options = arrayOf(getString(R.string.language_english), getString(R.string.language_persian))
-        val currentIndex = if (LocaleUtils.currentLanguageTag(requireContext()) == LocaleUtils.LANGUAGE_PERSIAN) 1 else 0
+        val currentTag = LocaleUtils.currentLanguageTag(requireContext())
+        val options = languageOptions.map { getString(it.labelRes) }.toTypedArray()
+        val currentIndex = languageOptions.indexOfFirst { it.tag == currentTag }.coerceAtLeast(0)
         AlertDialog.Builder(requireContext())
             .setTitle(R.string.settings_language)
             .setSingleChoiceItems(options, currentIndex) { dialog, which ->
                 dialog.dismiss()
-                val tag = if (which == 1) LocaleUtils.LANGUAGE_PERSIAN else LocaleUtils.LANGUAGE_ENGLISH
-                LocaleUtils.setLanguage(tag)
+                LocaleUtils.setLanguage(languageOptions[which].tag)
             }
             .setNegativeButton(R.string.not_now, null)
             .show()

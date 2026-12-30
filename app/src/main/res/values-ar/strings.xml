@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start_monitoring">ابدأ</string>
+    <string name="stop_monitoring">إيقاف</string>
+    <string name="total_usage">إجمالي الاستخدام</string>
+    <string name="session_time">مدة الجلسة</string>
+
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_logs">السجلات</string>
+    <string name="nav_tunnel">النفق</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_privacy_policy">سياسة الخصوصية</string>
+    <string name="settings_donate">دعم المطور</string>
+    <string name="settings_history">السجل</string>
+    <string name="settings_capture_packets">التقاط الحزم أثناء المراقبة</string>
+    <string name="settings_capture_packets_desc">يسجّل تفاصيل حركة الشبكة - المرسلة والمستلمة لكل تطبيق - بدلًا من إجمالي الاستخدام فقط. يتطلب إذن VPN وقد يبطئ الاتصال أثناء التشغيل، لذا فهو متوقف افتراضيًا. فعّله قبل الضغط على «ابدأ» في الشاشة الرئيسية.</string>
+    <string name="capture_notification_text">جارٍ التقاط الحزم</string>
+    <string name="capture_vpn_session_name">%1$s التقاط المراقبة</string>
+    <string name="capture_conflict_tunnel">النفق يحظر التطبيقات الآن. أوقف النفق أولًا - لا يسمح Android إلا باتصال VPN واحد في كل مرة.</string>
+    <string name="tunnel_conflict_capture">التقاط الحزم قيد التشغيل في الشاشة الرئيسية. أوقف المراقبة أولًا - لا يسمح Android إلا باتصال VPN واحد في كل مرة.</string>
+    <string name="splash_loading">جارٍ التحميل\u2026</string>
+    <string name="version_format">v%1$s</string>
+
+    <string name="log_title">السجل</string>
+    <string name="log_empty">لا توجد حزم بعد. فعّل النفق (مع تفعيل «التقاط الحزم» في الإعدادات) لرؤية حركة المرور المحظورة هنا.</string>
+    <string name="log_no_matches">لا توجد حزم تطابق بحثك.</string>
+    <string name="log_search_hint">ابحث حسب التطبيق أو البروتوكول أو العنوان</string>
+    <string name="log_direction_sent">أُرسلت</string>
+    <string name="log_direction_received">استُلمت</string>
+    <string name="log_direction_blocked">محظورة</string>
+    <string name="log_direction_with_app">%1$s \u2022 %2$s</string>
+    <string name="log_field_source">المصدر: %1$s</string>
+    <string name="log_field_destination">الوجهة: %1$s</string>
+    <string name="log_field_protocol">البروتوكول: %1$s</string>
+    <string name="log_field_ip_version">إصدار IP: %1$s</string>
+    <string name="log_field_direction">الاتجاه: %1$s</string>
+    <string name="log_field_size">الحجم: %1$s</string>
+    <string name="log_field_app">التطبيق: %1$s</string>
+    <string name="log_field_time">الوقت: %1$s</string>
+    <string name="unknown">غير معروف</string>
+    <string name="unknown_source_destination">مصدر/وجهة غير معروفين</string>
+    <string name="bytes_format">%1$d بايت</string>
+    <string name="direction_sent_detail">أُرسلت (الجهاز \u2192 الوجهة)</string>
+    <string name="direction_received_detail">استُلمت (الوجهة \u2192 الجهاز)</string>
+    <string name="direction_blocked_detail">محظورة (لم تغادر الجهاز أبدًا)</string>
+
+    <string name="tunnel_title">النفق</string>
+    <string name="tunnel_subtitle">حظر وصول التطبيقات المحددة إلى الإنترنت</string>
+    <string name="tunnel_start">بدء النفق</string>
+    <string name="tunnel_stop">إيقاف النفق</string>
+    <string name="tunnel_vpn_notice">يستخدم النفق واجهة VPN المحلية في Android لحظر التطبيقات التي تختارها. لا يسمح Android إلا باتصال VPN واحد نشط في كل مرة، لذلك أثناء تشغيل النفق ستتوقف تطبيقات VPN الأخرى مؤقتًا. أوقف النفق لاستخدام تطبيق VPN آخر.</string>
+    <string name="tunnel_search_hint">ابحث عن التطبيقات</string>
+
+    <string name="permission_usage_access_title">يلزم إذن الوصول إلى الاستخدام</string>
+    <string name="permission_usage_access_body">يحتاج Wirecat إلى إذن الوصول إلى الاستخدام لقراءة مقدار البيانات التي يستخدمها كل تطبيق. يرجى تفعيله لـ Wirecat في الشاشة التالية.</string>
+    <string name="permission_notifications_title">الإشعارات</string>
+    <string name="permission_notifications_body">يعرض Wirecat إشعارًا دائمًا أثناء تشغيل المراقبة، كما يتطلب Android.</string>
+    <string name="grant_permission">منح الإذن</string>
+    <string name="not_now">ليس الآن</string>
+    <string name="no_network_message">اتصل بشبكة Wi-Fi أو بيانات الجوال قبل بدء المراقبة.</string>
+    <string name="status_monitoring">جارٍ المراقبة</string>
+    <string name="status_idle">خامل</string>
+    <string name="status_with_capture">%1$s \u2022 جارٍ التقاط الحزم</string>
+    <string name="session_time_format">الجلسة: %1$s</string>
+    <string name="home_per_app_usage">الاستخدام حسب التطبيق</string>
+    <string name="home_start_hint">اضغط «ابدأ» لبدء مراقبة استخدام البيانات</string>
+    <string name="live_traffic_title">حركة المرور المباشرة</string>
+    <string name="live_traffic_window">نافذة 30 ث</string>
+    <string name="traffic_download">تنزيل</string>
+    <string name="traffic_upload">رفع</string>
+    <string name="traffic_peak_download">ذروة التنزيل (%1$s)</string>
+    <string name="traffic_idle_hint">ابدأ المراقبة لعرض حركة المرور المباشرة</string>
+    <string name="traffic_waiting_hint">بانتظار بيانات حركة المرور</string>
+    <string name="traffic_axis_now">الآن</string>
+    <string name="traffic_tooltip_download">التنزيل: %1$s</string>
+    <string name="traffic_tooltip_upload">الرفع: %1$s</string>
+    <string name="traffic_tooltip_time">الوقت: %1$s</string>
+    <string name="monitor_notification_text">المراقبة \u2022 %1$s</string>
+    <string name="monitor_channel_name">المراقبة</string>
+    <string name="tunnel_channel_name">النفق</string>
+    <string name="capture_channel_name">التقاط الحزم</string>
+    <string name="usage_percent_lt_one">&lt;1%</string>
+    <string name="usage_percent_format">%1$d%%</string>
+    <string name="usage_summary_format">%1$s \u2022 %2$s</string>
+
+    <string name="history_title">السجل</string>
+    <string name="history_empty">لا توجد جلسات محفوظة بعد.</string>
+    <string name="history_delete_one">حذف الجلسة</string>
+    <string name="history_delete_one_confirm">حذف هذه الجلسة المحفوظة وسجلاتها؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="history_delete_all">حذف كل السجل</string>
+    <string name="history_delete_all_confirm">حذف جميع الجلسات المحفوظة وسجلاتها؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="history_delete_confirm_yes">حذف</string>
+    <string name="history_tab_data">استخدام البيانات</string>
+    <string name="history_tab_logs">السجلات</string>
+    <string name="history_no_packets_monitor">لا توجد سجلات على مستوى الحزم لهذه الجلسة - تتابع المراقبة استخدام البيانات وليس الحزم الفردية. استخدم النفق مع تفعيل «التقاط الحزم» لتسجيل الحزم.</string>
+    <string name="history_no_packets_tunnel">لم تُسجّل أي حزم لهذه الجلسة - كان «التقاط الحزم» متوقفًا في الإعدادات أثناء تشغيلها.</string>
+    <string name="history_type_tunnel">نفق</string>
+    <string name="history_type_monitor">مراقبة</string>
+    <string name="history_packets_blocked">%1$d حزمة محظورة</string>
+    <string name="history_total_bytes">الإجمالي: %1$s</string>
+    <string name="history_summary_full">%1$s \u2022 المدة: %2$s \u2022 %3$d حزمة مسجلة</string>
+    <string name="history_summary_detail">%1$s \u2022 المدة: %2$s</string>
+
+    <string name="privacy_policy_title">سياسة الخصوصية</string>
+    <string name="privacy_policy_body">يعمل Wirecat بالكامل على جهازك.\n\nمراقبة استخدام البيانات: يُقرأ استخدام البيانات لكل تطبيق من واجهات الوصول إلى الاستخدام المدمجة في Android ولا يُرفع إلى أي مكان.\n\nالنفق والتقاط الحزم: عند تشغيل النفق أو تفعيل «التقاط الحزم أثناء المراقبة»، ينشئ Wirecat واجهة VPN محلية فقط لعرض حركة المرور على جهازك وحظرها في حالة النفق - لا تُوجَّه حركة المرور أبدًا عبر خادم خارجي، ولا تُقرأ محتويات الحزم أو تُخزَّن، بل بيانات وصفية فقط مثل البروتوكول والحجم والوقت والتطبيق الذي جاءت منه.\n\nالتخزين: يُحفظ سجل الجلسات وسجلات الحزم في قاعدة بيانات محلية داخل مساحة التخزين الخاصة بالتطبيق على جهازك. لا تتم مزامنة أي شيء أو نسخه احتياطيًا إلى أي خادم، ويمكنك حذف أي جزء أو كل شيء في أي وقت من شاشة السجل.\n\nالتبرعات: يفتح رابط التبرع صفحة خارجية في متصفحك؛ ليس لـ Wirecat أي دور فيها ولا يرى أي معلومات تقدّمها هناك.\n\nباستثناء رابط التبرع الذي تختار فتحه، لا يُجري Wirecat أي اتصالات شبكية أخرى ولا يجمع بياناتك الشخصية أو ينقلها أو يبيعها.</string>
+</resources>

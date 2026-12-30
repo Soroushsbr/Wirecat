@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="horizontal"
@@ -35,7 +36,7 @@
                 android:textStyle="bold"
                 android:textSize="10sp"
                 android:textColor="@color/wc_accent"
-                android:text="MONITOR" />
+                tools:text="MONITOR" />
 
             <TextView
                 android:id="@+id/textSessionDate"
@@ -45,7 +46,7 @@
                 android:textColor="?attr/wcColorTextPrimary"
                 android:textStyle="bold"
                 android:textSize="14sp"
-                android:text="Aug 15, 2026 - 10:00" />
+                tools:text="Aug 15, 2026 - 10:00" />
 
         </LinearLayout>
 
@@ -56,7 +57,7 @@
             android:layout_marginTop="4dp"
             android:textColor="?attr/wcColorTextSecondary"
             android:textSize="12sp"
-            android:text="Total: 0 B \u2022 Duration: 00:00:00" />
+            tools:text="Total: 0 B \u2022 Duration: 00:00:00" />
 
     </LinearLayout>
 

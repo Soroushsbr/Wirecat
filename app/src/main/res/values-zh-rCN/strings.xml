@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start_monitoring">开始</string>
+    <string name="stop_monitoring">停止</string>
+    <string name="total_usage">总用量</string>
+    <string name="session_time">会话时间</string>
+
+    <string name="nav_home">首页</string>
+    <string name="nav_logs">日志</string>
+    <string name="nav_tunnel">隧道</string>
+    <string name="nav_settings">设置</string>
+
+    <string name="settings_title">设置</string>
+    <string name="settings_theme">主题</string>
+    <string name="settings_theme_dark">深色</string>
+    <string name="settings_theme_light">浅色</string>
+    <string name="settings_language">语言</string>
+    <string name="settings_privacy_policy">隐私政策</string>
+    <string name="settings_donate">支持开发者</string>
+    <string name="settings_history">历史记录</string>
+    <string name="settings_capture_packets">监控时抓取数据包</string>
+    <string name="settings_capture_packets_desc">记录详细的网络流量（包括每个应用发送和接收的数据），而不仅是流量总计。需要 VPN 权限，启用时可能降低连接速度，因此默认关闭。请先在首页开启此选项，再按“开始”。</string>
+    <string name="capture_notification_text">正在抓取数据包</string>
+    <string name="capture_vpn_session_name">%1$s 监控抓包</string>
+    <string name="capture_conflict_tunnel">隧道正在阻止应用联网。请先关闭隧道——Android 同一时间只能使用一个 VPN 连接。</string>
+    <string name="tunnel_conflict_capture">首页正在抓取数据包。请先停止监控——Android 同一时间只能使用一个 VPN 连接。</string>
+    <string name="splash_loading">正在加载\u2026</string>
+    <string name="version_format">v%1$s</string>
+
+    <string name="log_title">日志</string>
+    <string name="log_empty">还没有数据包。开启隧道（并在设置中开启“抓取数据包”）即可在此查看被阻止的流量。</string>
+    <string name="log_no_matches">没有与搜索匹配的数据包。</string>
+    <string name="log_search_hint">按应用、协议或地址搜索</string>
+    <string name="log_direction_sent">已发送</string>
+    <string name="log_direction_received">已接收</string>
+    <string name="log_direction_blocked">已阻止</string>
+    <string name="log_direction_with_app">%1$s \u2022 %2$s</string>
+    <string name="log_field_source">来源：%1$s</string>
+    <string name="log_field_destination">目标：%1$s</string>
+    <string name="log_field_protocol">协议：%1$s</string>
+    <string name="log_field_ip_version">IP 版本：%1$s</string>
+    <string name="log_field_direction">方向：%1$s</string>
+    <string name="log_field_size">大小：%1$s</string>
+    <string name="log_field_app">应用：%1$s</string>
+    <string name="log_field_time">时间：%1$s</string>
+    <string name="unknown">未知</string>
+    <string name="unknown_source_destination">未知来源/目标</string>
+    <string name="bytes_format">%1$d 字节</string>
+    <string name="direction_sent_detail">已发送（设备 \u2192 目标）</string>
+    <string name="direction_received_detail">已接收（目标 \u2192 设备）</string>
+    <string name="direction_blocked_detail">已阻止（从未离开设备）</string>
+
+    <string name="tunnel_title">隧道</string>
+    <string name="tunnel_subtitle">阻止所选应用访问互联网</string>
+    <string name="tunnel_start">启动隧道</string>
+    <string name="tunnel_stop">停止隧道</string>
+    <string name="tunnel_vpn_notice">隧道使用 Android 的本地 VPN 接口阻止所选应用联网。Android 同一时间只能启用一个 VPN，因此开启隧道时，其他 VPN 应用会暂停。关闭隧道后即可使用其他 VPN 应用。</string>
+    <string name="tunnel_search_hint">搜索应用</string>
+
+    <string name="permission_usage_access_title">需要“使用情况访问”权限</string>
+    <string name="permission_usage_access_body">Wirecat 需要“使用情况访问”权限来读取每个应用使用的数据量。请在下一屏为 Wirecat 开启该权限。</string>
+    <string name="permission_notifications_title">通知</string>
+    <string name="permission_notifications_body">根据 Android 要求，Wirecat 在监控运行时会显示一条常驻通知。</string>
+    <string name="grant_permission">授予权限</string>
+    <string name="not_now">暂不</string>
+    <string name="no_network_message">请先连接 Wi-Fi 或移动数据，再开始监控。</string>
+    <string name="status_monitoring">监控中</string>
+    <string name="status_idle">空闲</string>
+    <string name="status_with_capture">%1$s \u2022 正在抓包</string>
+    <string name="session_time_format">会话：%1$s</string>
+    <string name="home_per_app_usage">应用用量</string>
+    <string name="home_start_hint">按“开始”以监控数据使用情况</string>
+    <string name="live_traffic_title">实时流量</string>
+    <string name="live_traffic_window">30 秒窗口</string>
+    <string name="traffic_download">下载</string>
+    <string name="traffic_upload">上传</string>
+    <string name="traffic_peak_download">下载峰值 (%1$s)</string>
+    <string name="traffic_idle_hint">开始监控以查看实时流量</string>
+    <string name="traffic_waiting_hint">正在等待流量数据</string>
+    <string name="traffic_axis_now">现在</string>
+    <string name="traffic_tooltip_download">下载：%1$s</string>
+    <string name="traffic_tooltip_upload">上传：%1$s</string>
+    <string name="traffic_tooltip_time">时间：%1$s</string>
+    <string name="monitor_notification_text">监控中 \u2022 %1$s</string>
+    <string name="monitor_channel_name">监控</string>
+    <string name="tunnel_channel_name">隧道</string>
+    <string name="capture_channel_name">抓包</string>
+    <string name="usage_percent_lt_one">&lt;1%</string>
+    <string name="usage_percent_format">%1$d%%</string>
+    <string name="usage_summary_format">%1$s \u2022 %2$s</string>
+
+    <string name="history_title">历史记录</string>
+    <string name="history_empty">还没有保存的会话。</string>
+    <string name="history_delete_one">删除会话</string>
+    <string name="history_delete_one_confirm">删除此已保存的会话及其日志？此操作无法撤销。</string>
+    <string name="history_delete_all">删除全部历史记录</string>
+    <string name="history_delete_all_confirm">删除所有已保存的会话及其日志？此操作无法撤销。</string>
+    <string name="history_delete_confirm_yes">删除</string>
+    <string name="history_tab_data">数据用量</string>
+    <string name="history_tab_logs">日志</string>
+    <string name="history_no_packets_monitor">此会话没有数据包级日志——监控只跟踪数据用量，不记录单个数据包。请在隧道中开启“抓取数据包”以记录数据包日志。</string>
+    <string name="history_no_packets_tunnel">此会话未记录任何数据包——运行期间设置中的“抓取数据包”处于关闭状态。</string>
+    <string name="history_type_tunnel">隧道</string>
+    <string name="history_type_monitor">监控</string>
+    <string name="history_packets_blocked">%1$d 个数据包已阻止</string>
+    <string name="history_total_bytes">总计：%1$s</string>
+    <string name="history_summary_full">%1$s \u2022 时长：%2$s \u2022 已记录 %3$d 个数据包</string>
+    <string name="history_summary_detail">%1$s \u2022 时长：%2$s</string>
+
+    <string name="privacy_policy_title">隐私政策</string>
+    <string name="privacy_policy_body">Wirecat 完全在您的设备上运行。\n\n数据用量监控：各应用的数据用量通过 Android 内置的“使用情况访问”接口读取，绝不会上传到任何地方。\n\n隧道与抓包：开启隧道或启用“监控时抓取数据包”时，Wirecat 会创建一个本地 VPN 接口，仅用于查看并（对于隧道）阻止您设备上的流量——流量绝不会经过外部服务器，系统也不会读取或存储数据包内容，只会记录协议、大小、时间戳以及来源应用等元数据。\n\n存储：会话历史记录和数据包日志保存在设备上应用私有存储空间内的本地数据库中。不会与任何服务器同步或备份，您可以随时在历史记录页面删除部分或全部内容。\n\n捐赠：捐赠链接会在浏览器中打开外部页面；Wirecat 不参与该页面，也不会查看您在其中提供的任何信息。\n\n除您主动打开的捐赠链接外，Wirecat 不会建立其他网络连接，也不会收集、传输或出售您的个人数据。</string>
+</resources>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start_monitoring">開始</string>
+    <string name="stop_monitoring">停止</string>
+    <string name="total_usage">合計使用量</string>
+    <string name="session_time">セッション時間</string>
+
+    <string name="nav_home">ホーム</string>
+    <string name="nav_logs">ログ</string>
+    <string name="nav_tunnel">トンネル</string>
+    <string name="nav_settings">設定</string>
+
+    <string name="settings_title">設定</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="settings_theme_dark">ダーク</string>
+    <string name="settings_theme_light">ライト</string>
+    <string name="settings_language">言語</string>
+    <string name="settings_privacy_policy">プライバシーポリシー</string>
+    <string name="settings_donate">開発者を支援</string>
+    <string name="settings_history">履歴</string>
+    <string name="settings_capture_packets">監視中にパケットをキャプチャ</string>
+    <string name="settings_capture_packets_desc">使用量の合計だけでなく、すべてのアプリの送受信ネットワークトラフィックの詳細を記録します。VPN 権限が必要で、有効中は接続速度が低下する場合があるため、既定ではオフです。ホーム画面で「開始」を押す前に有効にしてください。</string>
+    <string name="capture_notification_text">パケットをキャプチャ中</string>
+    <string name="capture_vpn_session_name">%1$s 監視キャプチャ</string>
+    <string name="capture_conflict_tunnel">トンネルが現在アプリをブロックしています。先にトンネルをオフにしてください - Android は同時に 1 つの VPN 接続のみ許可します。</string>
+    <string name="tunnel_conflict_capture">ホーム画面でパケットキャプチャが実行中です。先に監視を停止してください - Android は同時に 1 つの VPN 接続のみ許可します。</string>
+    <string name="splash_loading">読み込み中\u2026</string>
+    <string name="version_format">v%1$s</string>
+
+    <string name="log_title">ログ</string>
+    <string name="log_empty">まだパケットはありません。トンネル（設定でパケットキャプチャをオン）を有効にすると、ブロックされたトラフィックがここに表示されます。</string>
+    <string name="log_no_matches">検索に一致するパケットはありません。</string>
+    <string name="log_search_hint">アプリ、プロトコル、またはアドレスで検索</string>
+    <string name="log_direction_sent">送信</string>
+    <string name="log_direction_received">受信</string>
+    <string name="log_direction_blocked">ブロック</string>
+    <string name="log_direction_with_app">%1$s \u2022 %2$s</string>
+    <string name="log_field_source">送信元: %1$s</string>
+    <string name="log_field_destination">送信先: %1$s</string>
+    <string name="log_field_protocol">プロトコル: %1$s</string>
+    <string name="log_field_ip_version">IP バージョン: %1$s</string>
+    <string name="log_field_direction">方向: %1$s</string>
+    <string name="log_field_size">サイズ: %1$s</string>
+    <string name="log_field_app">アプリ: %1$s</string>
+    <string name="log_field_time">時刻: %1$s</string>
+    <string name="unknown">不明</string>
+    <string name="unknown_source_destination">送信元/送信先が不明</string>
+    <string name="bytes_format">%1$d バイト</string>
+    <string name="direction_sent_detail">送信（デバイス \u2192 送信先）</string>
+    <string name="direction_received_detail">受信（送信先 \u2192 デバイス）</string>
+    <string name="direction_blocked_detail">ブロック（デバイスから送信されていません）</string>
+
+    <string name="tunnel_title">トンネル</string>
+    <string name="tunnel_subtitle">選択したアプリのインターネットアクセスをブロック</string>
+    <string name="tunnel_start">トンネルを開始</string>
+    <string name="tunnel_stop">トンネルを停止</string>
+    <string name="tunnel_vpn_notice">トンネルは Android のローカル VPN インターフェースを使用して、選択したアプリをブロックします。Android では同時に 1 つの VPN のみ有効にできるため、トンネルの実行中は他の VPN アプリが一時停止されます。別の VPN アプリを使用するにはトンネルをオフにしてください。</string>
+    <string name="tunnel_search_hint">アプリを検索</string>
+
+    <string name="permission_usage_access_title">使用状況へのアクセスが必要です</string>
+    <string name="permission_usage_access_body">Wirecat は各アプリのデータ使用量を読み取るために使用状況アクセス権限が必要です。次の画面で Wirecat に対して有効にしてください。</string>
+    <string name="permission_notifications_title">通知</string>
+    <string name="permission_notifications_body">Android の要件により、Wirecat は監視の実行中に常駐通知を表示します。</string>
+    <string name="grant_permission">権限を許可</string>
+    <string name="not_now">今はしない</string>
+    <string name="no_network_message">監視を開始する前に Wi-Fi またはモバイルデータに接続してください。</string>
+    <string name="status_monitoring">監視中</string>
+    <string name="status_idle">待機中</string>
+    <string name="status_with_capture">%1$s \u2022 パケットをキャプチャ中</string>
+    <string name="session_time_format">セッション: %1$s</string>
+    <string name="home_per_app_usage">アプリ別の使用量</string>
+    <string name="home_start_hint">データ使用量の監視を開始するには「開始」を押してください</string>
+    <string name="live_traffic_title">ライブトラフィック</string>
+    <string name="live_traffic_window">30 秒ウィンドウ</string>
+    <string name="traffic_download">ダウンロード</string>
+    <string name="traffic_upload">アップロード</string>
+    <string name="traffic_peak_download">ダウンロードのピーク (%1$s)</string>
+    <string name="traffic_idle_hint">監視を開始するとライブトラフィックが表示されます</string>
+    <string name="traffic_waiting_hint">トラフィックデータを待機中</string>
+    <string name="traffic_axis_now">現在</string>
+    <string name="traffic_tooltip_download">ダウンロード: %1$s</string>
+    <string name="traffic_tooltip_upload">アップロード: %1$s</string>
+    <string name="traffic_tooltip_time">時刻: %1$s</string>
+    <string name="monitor_notification_text">監視中 \u2022 %1$s</string>
+    <string name="monitor_channel_name">監視</string>
+    <string name="tunnel_channel_name">トンネル</string>
+    <string name="capture_channel_name">パケットキャプチャ</string>
+    <string name="usage_percent_lt_one">&lt;1%</string>
+    <string name="usage_percent_format">%1$d%%</string>
+    <string name="usage_summary_format">%1$s \u2022 %2$s</string>
+
+    <string name="history_title">履歴</string>
+    <string name="history_empty">保存されたセッションはまだありません。</string>
+    <string name="history_delete_one">セッションを削除</string>
+    <string name="history_delete_one_confirm">この保存済みセッションとそのログを削除しますか？この操作は元に戻せません。</string>
+    <string name="history_delete_all">履歴をすべて削除</string>
+    <string name="history_delete_all_confirm">保存済みのすべてのセッションとそのログを削除しますか？この操作は元に戻せません。</string>
+    <string name="history_delete_confirm_yes">削除</string>
+    <string name="history_tab_data">データ使用量</string>
+    <string name="history_tab_logs">ログ</string>
+    <string name="history_no_packets_monitor">このセッションにはパケットレベルのログがありません - 監視は個々のパケットではなくデータ使用量を記録します。パケットログを記録するには、パケットキャプチャをオンにしてトンネルを使用してください。</string>
+    <string name="history_no_packets_tunnel">このセッションではパケットが記録されませんでした - 実行中に設定でパケットキャプチャがオフになっていました。</string>
+    <string name="history_type_tunnel">トンネル</string>
+    <string name="history_type_monitor">監視</string>
+    <string name="history_packets_blocked">%1$d パケットをブロック</string>
+    <string name="history_total_bytes">合計: %1$s</string>
+    <string name="history_summary_full">%1$s \u2022 期間: %2$s \u2022 %3$d パケットを記録</string>
+    <string name="history_summary_detail">%1$s \u2022 期間: %2$s</string>
+
+    <string name="privacy_policy_title">プライバシーポリシー</string>
+    <string name="privacy_policy_body">Wirecat はすべてお使いのデバイス上で動作します。\n\nデータ使用量の監視: アプリごとのデータ使用量は Android に組み込まれた使用状況アクセス API から読み取られ、どこにもアップロードされません。\n\nトンネルとパケットキャプチャ: トンネルを有効にするか「監視中にパケットをキャプチャ」をオンにすると、Wirecat はお使いのデバイス上のトラフィックを確認し、トンネルの場合はブロックするためだけにローカル VPN インターフェースを作成します - トラフィックが外部サーバーを経由することはなく、パケットの内容自体は読み取られたり保存されたりせず、プロトコル、サイズ、タイムスタンプ、どのアプリから来たかなどのメタデータのみが扱われます。\n\nストレージ: セッション履歴とパケットログは、お使いのデバイス上のアプリ専用ストレージ内のローカルデータベースに保存されます。何もサーバーと同期またはバックアップされず、履歴画面からいつでも一部またはすべてを削除できます。\n\n寄付: 寄付リンクはブラウザで外部ページを開きます。Wirecat はそのページに関与せず、そこで提供された情報を一切見ません。\n\n開くことを選択した寄付リンクを除き、Wirecat は他のネットワーク接続を行わず、個人データを収集、送信、販売しません。</string>
+</resources>

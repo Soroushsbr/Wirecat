@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start_monitoring">Iniciar</string>
+    <string name="stop_monitoring">Parar</string>
+    <string name="total_usage">Uso total</string>
+    <string name="session_time">Tempo de sessão</string>
+
+    <string name="nav_home">Início</string>
+    <string name="nav_logs">Registros</string>
+    <string name="nav_tunnel">Túnel</string>
+    <string name="nav_settings">Configurações</string>
+
+    <string name="settings_title">Configurações</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_dark">Escuro</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_privacy_policy">Política de privacidade</string>
+    <string name="settings_donate">Apoiar o desenvolvedor</string>
+    <string name="settings_history">Histórico</string>
+    <string name="settings_capture_packets">Capturar pacotes durante o monitoramento</string>
+    <string name="settings_capture_packets_desc">Registra o tráfego de rede detalhado - tanto enviado quanto recebido, de cada app - em vez de apenas os totais de uso. Requer permissão de VPN e pode reduzir a velocidade da conexão enquanto ativo, por isso fica desativado por padrão. Ative antes de tocar em Iniciar na tela Início.</string>
+    <string name="capture_notification_text">Captura de pacotes em execução</string>
+    <string name="capture_vpn_session_name">%1$s Captura do monitoramento</string>
+    <string name="capture_conflict_tunnel">O túnel está bloqueando apps agora. Desative primeiro o Túnel - o Android só permite uma conexão VPN por vez.</string>
+    <string name="tunnel_conflict_capture">A captura de pacotes está em execução na tela Início. Pare o monitoramento primeiro - o Android só permite uma conexão VPN por vez.</string>
+    <string name="splash_loading">Carregando\u2026</string>
+    <string name="version_format">v%1$s</string>
+
+    <string name="log_title">Registro</string>
+    <string name="log_empty">Ainda não há pacotes. Ative o Túnel (com Capturar pacotes ativado em Configurações) para ver aqui o tráfego bloqueado.</string>
+    <string name="log_no_matches">Nenhum pacote corresponde à sua busca.</string>
+    <string name="log_search_hint">Buscar por app, protocolo ou endereço</string>
+    <string name="log_direction_sent">Enviado</string>
+    <string name="log_direction_received">Recebido</string>
+    <string name="log_direction_blocked">Bloqueado</string>
+    <string name="log_direction_with_app">%1$s \u2022 %2$s</string>
+    <string name="log_field_source">Origem: %1$s</string>
+    <string name="log_field_destination">Destino: %1$s</string>
+    <string name="log_field_protocol">Protocolo: %1$s</string>
+    <string name="log_field_ip_version">Versão de IP: %1$s</string>
+    <string name="log_field_direction">Direção: %1$s</string>
+    <string name="log_field_size">Tamanho: %1$s</string>
+    <string name="log_field_app">App: %1$s</string>
+    <string name="log_field_time">Hora: %1$s</string>
+    <string name="unknown">Desconhecido</string>
+    <string name="unknown_source_destination">Origem/destino desconhecido</string>
+    <string name="bytes_format">%1$d bytes</string>
+    <string name="direction_sent_detail">Enviado (dispositivo \u2192 destino)</string>
+    <string name="direction_received_detail">Recebido (destino \u2192 dispositivo)</string>
+    <string name="direction_blocked_detail">Bloqueado (nunca saiu do dispositivo)</string>
+
+    <string name="tunnel_title">Túnel</string>
+    <string name="tunnel_subtitle">Bloqueie o acesso à internet dos apps selecionados</string>
+    <string name="tunnel_start">Iniciar túnel</string>
+    <string name="tunnel_stop">Parar túnel</string>
+    <string name="tunnel_vpn_notice">O túnel usa a interface VPN local do Android para bloquear os apps que você escolher. O Android só permite uma VPN ativa por vez, então enquanto o Túnel estiver ativo, outros apps de VPN ficarão pausados. Desative o Túnel para usar outro app de VPN.</string>
+    <string name="tunnel_search_hint">Buscar apps</string>
+
+    <string name="permission_usage_access_title">Acesso ao uso necessário</string>
+    <string name="permission_usage_access_body">O Wirecat precisa da permissão de Acesso ao uso para ler quanto de dados cada app usa. Ative-a para o Wirecat na próxima tela.</string>
+    <string name="permission_notifications_title">Notificações</string>
+    <string name="permission_notifications_body">O Wirecat exibe uma notificação persistente enquanto o monitoramento está ativo, conforme exigido pelo Android.</string>
+    <string name="grant_permission">Conceder permissão</string>
+    <string name="not_now">Agora não</string>
+    <string name="no_network_message">Conecte-se ao Wi-Fi ou aos dados móveis antes de iniciar o monitoramento.</string>
+    <string name="status_monitoring">Monitorando</string>
+    <string name="status_idle">Ocioso</string>
+    <string name="status_with_capture">%1$s \u2022 Capturando pacotes</string>
+    <string name="session_time_format">Sessão: %1$s</string>
+    <string name="home_per_app_usage">Uso por app</string>
+    <string name="home_start_hint">Toque em Iniciar para começar a monitorar o uso de dados</string>
+    <string name="live_traffic_title">Tráfego ao vivo</string>
+    <string name="live_traffic_window">janela de 30 s</string>
+    <string name="traffic_download">Download</string>
+    <string name="traffic_upload">Upload</string>
+    <string name="traffic_peak_download">Pico de download (%1$s)</string>
+    <string name="traffic_idle_hint">Inicie o monitoramento para ver o tráfego ao vivo</string>
+    <string name="traffic_waiting_hint">Aguardando dados de tráfego</string>
+    <string name="traffic_axis_now">Agora</string>
+    <string name="traffic_tooltip_download">Download: %1$s</string>
+    <string name="traffic_tooltip_upload">Upload: %1$s</string>
+    <string name="traffic_tooltip_time">Hora: %1$s</string>
+    <string name="monitor_notification_text">Monitoramento \u2022 %1$s</string>
+    <string name="monitor_channel_name">Monitoramento</string>
+    <string name="tunnel_channel_name">Túnel</string>
+    <string name="capture_channel_name">Captura de pacotes</string>
+    <string name="usage_percent_lt_one">&lt;1%</string>
+    <string name="usage_percent_format">%1$d%%</string>
+    <string name="usage_summary_format">%1$s \u2022 %2$s</string>
+
+    <string name="history_title">Histórico</string>
+    <string name="history_empty">Nenhuma sessão salva ainda.</string>
+    <string name="history_delete_one">Excluir sessão</string>
+    <string name="history_delete_one_confirm">Excluir esta sessão salva e seus registros? Isso não pode ser desfeito.</string>
+    <string name="history_delete_all">Excluir todo o histórico</string>
+    <string name="history_delete_all_confirm">Excluir todas as sessões salvas e seus registros? Isso não pode ser desfeito.</string>
+    <string name="history_delete_confirm_yes">Excluir</string>
+    <string name="history_tab_data">Uso de dados</string>
+    <string name="history_tab_logs">Registros</string>
+    <string name="history_no_packets_monitor">Não há registros em nível de pacote para esta sessão - o Monitoramento acompanha o uso de dados, não pacotes individuais. Use o Túnel com Capturar pacotes ativado para registrar pacotes.</string>
+    <string name="history_no_packets_tunnel">Nenhum pacote foi registrado para esta sessão - Capturar pacotes estava desativado em Configurações durante a execução.</string>
+    <string name="history_type_tunnel">TÚNEL</string>
+    <string name="history_type_monitor">MONITOR</string>
+    <string name="history_packets_blocked">%1$d pacotes bloqueados</string>
+    <string name="history_total_bytes">Total: %1$s</string>
+    <string name="history_summary_full">%1$s \u2022 Duração: %2$s \u2022 %3$d pacotes registrados</string>
+    <string name="history_summary_detail">%1$s \u2022 Duração: %2$s</string>
+
+    <string name="privacy_policy_title">Política de privacidade</string>
+    <string name="privacy_policy_body">O Wirecat funciona totalmente no seu dispositivo.\n\nMonitoramento de uso de dados: o uso de dados por app é lido pelas APIs de acesso ao uso nativas do Android e nunca é enviado a lugar nenhum.\n\nTúnel e captura de pacotes: ao ativar o Túnel ou a opção \"Capturar pacotes durante o monitoramento\", o Wirecat cria uma interface VPN local apenas para ver e, no caso do Túnel, bloquear o tráfego no seu próprio dispositivo - nenhum tráfego é roteado por um servidor externo, e o conteúdo dos pacotes não é lido nem armazenado, apenas metadados como protocolo, tamanho, horário e de qual app veio.\n\nArmazenamento: o histórico de sessões e os registros de pacotes ficam em um banco de dados local no armazenamento privado do app no seu dispositivo. Nada é sincronizado ou copiado para nenhum servidor, e você pode excluir parte ou tudo a qualquer momento na tela Histórico.\n\nDoações: o link de doação abre uma página externa no seu navegador; o Wirecat não participa nem vê nenhuma informação fornecida ali.\n\nFora o link de doação que você escolher abrir, o Wirecat não faz outras conexões de rede e não coleta, transmite nem vende seus dados pessoais.</string>
+</resources>

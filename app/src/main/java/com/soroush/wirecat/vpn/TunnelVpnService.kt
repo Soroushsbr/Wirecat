@@ -234,9 +234,9 @@ class TunnelVpnService : VpnService() {
     private fun ipv6ToString(packet: ByteArray, offset: Int): String {
         return try {
             val bytes = packet.copyOfRange(offset, offset + 16)
-            java.net.InetAddress.getByAddress(bytes).hostAddress ?: "Unknown" // lets the JDK format it correctly
+            java.net.InetAddress.getByAddress(bytes).hostAddress ?: getString(R.string.unknown) // lets the JDK format it correctly
         } catch (e: Exception) {
-            "Unknown"
+            getString(R.string.unknown)
         }
     }
 
