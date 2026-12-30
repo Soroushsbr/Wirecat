@@ -502,8 +502,12 @@ jobs:
               echo "::error::apksigner verification failed for ${apk}."
               exit 1
             }
-            signer_dn="$(printf '%s\n' "$verify_output" | sed -n 's/^Signer #[0-9]* certificate DN: //p' | head -n 1)"
-            cert_sha="$(printf '%s\n' "$verify_output" | sed -n 's/^Signer #[0-9]* certificate SHA-256 digest: //p' | head -n 1)"
+            signer_dn="$(printf '%s\n' "$verify_output" | sed -n -E \
+              -e 's/^Signer #[0-9]+ certificate DN: //p' \
+              -e 's/^V[0-9.]+ Signer: certificate DN: //p' | head -n 1)"
+            cert_sha="$(printf '%s\n' "$verify_output" | sed -n -E \
+              -e 's/^Signer #[0-9]+ certificate SHA-256 digest: //p' \
+              -e 's/^V[0-9.]+ Signer: certificate SHA-256 digest: //p' | head -n 1)"
             if [ -z "$signer_dn" ] || [ -z "$cert_sha" ]; then
               printf '%s\n' "$verify_output"
               echo "::error::Could not extract signer DN or certificate SHA-256 for ${apk}."
