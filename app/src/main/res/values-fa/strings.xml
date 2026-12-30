@@ -23,6 +23,7 @@
     <string name="settings_capture_packets">ضبط بسته‌ها هنگام مانیتورینگ</string>
     <string name="settings_capture_packets_desc">ترافیک شبکه را با جزئیات کامل ضبط می‌کند - هم ارسالی و هم دریافتی، برای هر برنامه - به‌جای فقط نمایش مجموع مصرف. نیاز به مجوز VPN دارد و ممکن است هنگام فعال بودن سرعت اتصال را کاهش دهد، به همین دلیل به‌طور پیش‌فرض خاموش است. این گزینه را پیش از زدن دکمه‌ی شروع در صفحه‌ی خانه روشن کنید.</string>
     <string name="capture_notification_text">ضبط بسته‌ها در حال اجراست</string>
+    <string name="capture_vpn_session_name">%1$s ضبط مانیتورینگ</string>
     <string name="capture_conflict_tunnel">در حال حاضر تانل در حال مسدود کردن برنامه‌هاست. ابتدا تانل را خاموش کنید - اندروید در هر لحظه فقط اجازه‌ی یک اتصال VPN را می‌دهد.</string>
     <string name="tunnel_conflict_capture">در حال حاضر ضبط بسته‌ها در صفحه‌ی خانه در حال اجراست. ابتدا مانیتورینگ را متوقف کنید - اندروید در هر لحظه فقط اجازه‌ی یک اتصال VPN را می‌دهد.</string>
     <string name="splash_loading">در حال بارگذاری\u2026</string>
@@ -69,6 +70,19 @@
     <string name="status_idle">غیرفعال</string>
     <string name="status_with_capture">%1$s \u2022 در حال ضبط بسته‌ها</string>
     <string name="session_time_format">جلسه: %1$s</string>
+    <string name="home_per_app_usage">مصرف هر برنامه</string>
+    <string name="home_start_hint">برای شروع مانیتورینگ مصرف داده، دکمه‌ی شروع را بزنید</string>
+    <string name="live_traffic_title">ترافیک زنده</string>
+    <string name="live_traffic_window">پنجره‌ی ۳۰ ثانیه‌ای</string>
+    <string name="traffic_download">دانلود</string>
+    <string name="traffic_upload">آپلود</string>
+    <string name="traffic_peak_download">اوج دانلود (%1$s)</string>
+    <string name="traffic_idle_hint">برای مشاهده‌ی ترافیک زنده، مانیتورینگ را شروع کنید</string>
+    <string name="traffic_waiting_hint">در انتظار داده‌های ترافیک</string>
+    <string name="traffic_axis_now">اکنون</string>
+    <string name="traffic_tooltip_download">دانلود: %1$s</string>
+    <string name="traffic_tooltip_upload">آپلود: %1$s</string>
+    <string name="traffic_tooltip_time">زمان: %1$s</string>
     <string name="monitor_notification_text">مانیتورینگ \u2022 %1$s</string>
     <string name="monitor_channel_name">مانیتورینگ</string>
     <string name="tunnel_channel_name">تانل</string>

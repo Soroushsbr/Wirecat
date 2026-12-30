@@ -9,6 +9,12 @@ import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 
+data class NetworkUsage(
+    val bytesByUid: Map<Int, Long>,
+    val rxBytes: Long,
+    val txBytes: Long
+)
+
 class NetworkStatsHelper(private val context: Context) {
 
     private val packageManager = context.packageManager
@@ -50,14 +56,18 @@ class NetworkStatsHelper(private val context: Context) {
             caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
     }
 
-    fun queryUsageSince(sinceMillis: Long): Map<Int, Long> {
-        val manager = statsManager ?: return emptyMap()
+    fun queryUsageSince(sinceMillis: Long): NetworkUsage {
+        val manager = statsManager ?: return NetworkUsage(emptyMap(), 0L, 0L)
         val now = System.currentTimeMillis()
-        if (now <= sinceMillis) return emptyMap()
+        if (now <= sinceMillis) return NetworkUsage(emptyMap(), 0L, 0L)
         val result = HashMap<Int, Long>()
-        queryOneTransport(manager, ConnectivityManager.TYPE_WIFI, sinceMillis, now, result)
-        queryOneTransport(manager, ConnectivityManager.TYPE_MOBILE, sinceMillis, now, result)
-        return result
+        val (wifiRx, wifiTx) = queryOneTransport(
+            manager, ConnectivityManager.TYPE_WIFI, sinceMillis, now, result
+        )
+        val (mobileRx, mobileTx) = queryOneTransport(
+            manager, ConnectivityManager.TYPE_MOBILE, sinceMillis, now, result
+        )
+        return NetworkUsage(result, wifiRx + mobileRx, wifiTx + mobileTx)
     }
 
     private fun queryOneTransport(
@@ -66,18 +76,24 @@ class NetworkStatsHelper(private val context: Context) {
         start: Long,
         end: Long,
         into: MutableMap<Int, Long>
-    ) {
+    ): Pair<Long, Long> {
 
+        var totalRx = 0L
+        var totalTx = 0L
         var stats: NetworkStats? = null
         try {
             stats = manager.querySummary(networkType, null, start, end) // requires PACKAGE_USAGE_STATS
-            if (stats == null) return
+            if (stats == null) return 0L to 0L
             val bucket = NetworkStats.Bucket()
             while (stats.hasNextBucket()) {
                 stats.getNextBucket(bucket)
                 val uid = bucket.uid
-                val bytes = bucket.rxBytes + bucket.txBytes
+                val rx = bucket.rxBytes
+                val tx = bucket.txBytes
+                val bytes = rx + tx
                 into[uid] = (into[uid] ?: 0L) + bytes
+                totalRx += rx
+                totalTx += tx
             }
         } catch (e: SecurityException) {
             // usage-access permission not granted yet - expected until the user grants it
@@ -87,5 +103,6 @@ class NetworkStatsHelper(private val context: Context) {
 
             stats?.close()
         }
+        return totalRx to totalTx
     }
 }

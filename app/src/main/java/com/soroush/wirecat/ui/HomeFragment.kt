@@ -60,6 +60,11 @@ class HomeFragment : Fragment() {
         adapter = AppUsageAdapter(requireContext().packageManager)
         binding.recyclerApps.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerApps.adapter = adapter
+        binding.textTotalUsage.text = FormatUtils.formatBytes(0L)
+        binding.textSpeed.text = FormatUtils.formatSpeed(0L)
+        binding.textSessionTime.text = getString(R.string.session_time_format, FormatUtils.formatDuration(0L))
+        binding.textDownloadRate.text = FormatUtils.formatSpeed(0L)
+        binding.textUploadRate.text = FormatUtils.formatSpeed(0L)
 
         binding.btnStartStop.setOnClickListener { onStartStopClicked() }
         binding.btnDonateShortcut.setOnClickListener { openDonateLink() }
@@ -156,6 +161,7 @@ class HomeFragment : Fragment() {
                 binding.btnStartStop.setIconResource(
                     if (running) R.drawable.ic_stop else R.drawable.ic_play
                 )
+                binding.liveTrafficChart.setMonitoringActive(running)
 
             }
         }
@@ -166,6 +172,9 @@ class HomeFragment : Fragment() {
             MonitorService.snapshot.collect { snapshot ->
                 if (snapshot == null) {
                     binding.textTotalUsage.text = FormatUtils.formatBytes(0)
+                    binding.textDownloadRate.text = FormatUtils.formatSpeed(0)
+                    binding.textUploadRate.text = FormatUtils.formatSpeed(0)
+                    binding.liveTrafficChart.submitSnapshot(0L, emptyList(), MonitorService.isRunning.value)
                     binding.emptyState.visibility = View.VISIBLE
                     adapter.submitList(emptyList())
                     return@collect
@@ -173,6 +182,13 @@ class HomeFragment : Fragment() {
                 binding.textSessionTime.text = getString(R.string.session_time_format, FormatUtils.formatDuration(snapshot.elapsedMillis))
                 binding.textTotalUsage.text = FormatUtils.formatBytes(snapshot.totalBytes)
                 binding.textSpeed.text = FormatUtils.formatSpeed(snapshot.bytesPerSecond)
+                binding.textDownloadRate.text = FormatUtils.formatSpeed(snapshot.downloadRate)
+                binding.textUploadRate.text = FormatUtils.formatSpeed(snapshot.uploadRate)
+                binding.liveTrafficChart.submitSnapshot(
+                    snapshot.sessionStartMillis,
+                    snapshot.trafficHistory,
+                    MonitorService.isRunning.value
+                )
                 binding.emptyState.visibility = if (snapshot.perApp.isEmpty()) View.VISIBLE else View.GONE
                 adapter.submitList(snapshot.perApp)
             }
