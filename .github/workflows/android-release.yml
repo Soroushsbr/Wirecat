@@ -1,0 +1,701 @@
+name: Android Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_tag:
+        description: "Custom release tag (e.g. v1.2.0). Leave blank to auto-generate from versionName."
+        required: false
+        type: string
+        default: ""
+      release_title:
+        description: "Custom GitHub Release title. Leave blank for 'Wirecat <version_tag>'."
+        required: false
+        type: string
+        default: ""
+      build_variant:
+        description: "APK variant(s) to build and publish."
+        required: true
+        type: choice
+        default: "release"
+        options:
+          - release
+          - debug
+          - both
+      github_environment:
+        description: "GitHub Environment holding the signing secrets (Settings -> Environments)."
+        required: false
+        type: string
+        default: "release"
+      require_release_signing:
+        description: "Fail loudly when signing secrets are missing for release/both builds."
+        required: true
+        type: boolean
+        default: true
+      sign_debug_with_release_key:
+        description: "Sign debug APK(s) with the release keystore when secrets are available."
+        required: true
+        type: boolean
+        default: true
+      compare_ref:
+        description: "Base tag/branch/commit for the changelog. Blank auto-detects the latest tag or root commit."
+        required: false
+        type: string
+        default: ""
+      prerelease:
+        description: "Mark the GitHub Release as a pre-release."
+        required: true
+        type: boolean
+        default: false
+      extra_notes:
+        description: "Optional custom notes/highlights prepended to the Release body."
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-release-${{ inputs.github_environment || 'release' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build & Release
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.github_environment || 'release' }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Resolve build metadata
+        id: metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' > "$RUNNER_TEMP/metadata.env"
+          import re
+          from pathlib import Path
+
+          app_text = Path("app/build.gradle.kts").read_text(encoding="utf-8")
+          root_text = Path("build.gradle.kts").read_text(encoding="utf-8")
+
+          def first(pattern, text, flags=0):
+              match = re.search(pattern, text, flags)
+              return match.group(1) if match else ""
+
+          version_name = first(r'versionName\s*=\s*"([^"]+)"', app_text)
+          version_code = first(r'versionCode\s*=\s*(\d+)', app_text)
+          min_sdk = first(r'minSdk\s*=\s*(\d+)', app_text)
+          target_sdk = first(r'targetSdk\s*=\s*(\d+)', app_text)
+          compile_sdk = first(r'compileSdk[\s\S]{0,160}?release\((\d+)\)', app_text)
+
+          application_id = first(r'applicationId\s*=\s*"([^"]+)"', app_text)
+          if not application_id:
+              extra_key = first(r'applicationId\s*=\s*rootProject\.extra\[\s*"([^"]+)"\s*\]', app_text)
+              if extra_key:
+                  escaped = re.escape(extra_key)
+                  application_id = first(
+                      r'val\s+' + escaped + r'\s+by\s+extra\(\s*"([^"]+)"\s*\)',
+                      root_text,
+                  )
+          if not application_id:
+              application_id = first(r'namespace\s*=\s*"([^"]+)"', app_text)
+
+          agp_version = ""
+          versions_path = Path("gradle/libs.versions.toml")
+          if versions_path.is_file():
+              agp_version = first(
+                  r'^\s*agp\s*=\s*"([^"]+)"',
+                  versions_path.read_text(encoding="utf-8"),
+                  re.MULTILINE,
+              )
+
+          metadata = {
+              "VERSION_NAME": version_name,
+              "VERSION_CODE": version_code,
+              "MIN_SDK": min_sdk,
+              "TARGET_SDK": target_sdk,
+              "COMPILE_SDK": compile_sdk,
+              "APPLICATION_ID": application_id,
+              "AGP_VERSION": agp_version,
+          }
+          missing = [
+              key for key in ("VERSION_NAME", "VERSION_CODE", "MIN_SDK", "TARGET_SDK", "APPLICATION_ID")
+              if not metadata[key]
+          ]
+          if missing:
+              raise SystemExit("Failed to parse required Gradle metadata: " + ", ".join(missing))
+          for key, value in metadata.items():
+              safe_value = str(value).replace("\r", " ").replace("\n", " ").strip()
+              print(f"{key}={safe_value}")
+          PY
+          cat "$RUNNER_TEMP/metadata.env" >> "$GITHUB_ENV"
+          cat "$RUNNER_TEMP/metadata.env" >> "$GITHUB_OUTPUT"
+          if grep -qE 'applicationIdSuffix' app/build.gradle.kts; then
+            echo "::warning::app/build.gradle.kts defines applicationIdSuffix; debug and release APKs may have different applicationIds and cannot overwrite each other in place."
+          fi
+          echo "Resolved Gradle metadata:"
+          cat "$RUNNER_TEMP/metadata.env"
+
+      - name: Resolve release metadata
+        id: release_meta
+        shell: bash
+        env:
+          INPUT_VERSION_TAG: ${{ inputs.version_tag }}
+          INPUT_RELEASE_TITLE: ${{ inputs.release_title }}
+          INPUT_BUILD_VARIANT: ${{ inputs.build_variant }}
+          INPUT_GITHUB_ENVIRONMENT: ${{ inputs.github_environment }}
+          INPUT_COMPARE_REF: ${{ inputs.compare_ref }}
+          INPUT_EXTRA_NOTES: ${{ inputs.extra_notes }}
+          INPUT_PRERELEASE: ${{ inputs.prerelease }}
+          VERSION_NAME: ${{ steps.metadata.outputs.VERSION_NAME }}
+        run: |
+          set -euo pipefail
+          trim() {
+            printf '%s' "${1:-}" | tr '\r\n' '  ' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//'
+          }
+
+          version_tag="$(trim "${INPUT_VERSION_TAG:-}")"
+          release_title="$(trim "${INPUT_RELEASE_TITLE:-}")"
+          build_variant="$(trim "${INPUT_BUILD_VARIANT:-release}" | tr '[:upper:]' '[:lower:]')"
+          environment_name="$(trim "${INPUT_GITHUB_ENVIRONMENT:-release}")"
+          compare_ref="$(trim "${INPUT_COMPARE_REF:-}")"
+          prerelease="$(trim "${INPUT_PRERELEASE:-false}" | tr '[:upper:]' '[:lower:]')"
+
+          case "$build_variant" in
+            release|debug|both) ;;
+            *) echo "::error::Unsupported build_variant '$build_variant' (expected release, debug, or both)."; exit 1 ;;
+          esac
+          case "$prerelease" in
+            true|false) ;;
+            *) prerelease="false" ;;
+          esac
+          if [ -z "$environment_name" ]; then
+            environment_name="release"
+          fi
+
+          if [ -z "$version_tag" ]; then
+            if [ -z "${VERSION_NAME:-}" ]; then
+              echo "::error::Cannot auto-generate version_tag because versionName was not found in app/build.gradle.kts."
+              exit 1
+            fi
+            version_tag="v${VERSION_NAME}"
+            if git rev-parse -q --verify "refs/tags/${version_tag}" >/dev/null 2>&1; then
+              version_tag="${version_tag}-build.${GITHUB_RUN_NUMBER}"
+            fi
+          fi
+
+          if ! git check-ref-format "refs/tags/${version_tag}"; then
+            echo "::error::version_tag '${version_tag}' is not a valid Git tag name."
+            exit 1
+          fi
+
+          if [ -z "$release_title" ]; then
+            release_title="Wirecat ${version_tag}"
+          fi
+
+          umask 077
+          printf '%s' "${INPUT_EXTRA_NOTES:-}" > "$RUNNER_TEMP/extra-notes.txt"
+
+          {
+            echo "VERSION_TAG=${version_tag}"
+            echo "RELEASE_TITLE=${release_title}"
+            echo "BUILD_VARIANT=${build_variant}"
+            echo "RELEASE_ENVIRONMENT=${environment_name}"
+            echo "COMPARE_REF=${compare_ref}"
+            echo "PRERELEASE=${prerelease}"
+            echo "EXTRA_NOTES_FILE=${RUNNER_TEMP}/extra-notes.txt"
+          } >> "$GITHUB_ENV"
+
+          {
+            echo "VERSION_TAG=${version_tag}"
+            echo "RELEASE_TITLE=${release_title}"
+            echo "BUILD_VARIANT=${build_variant}"
+            echo "RELEASE_ENVIRONMENT=${environment_name}"
+          } >> "$GITHUB_OUTPUT"
+
+          echo "Version tag: ${version_tag}"
+          echo "Release title: ${release_title}"
+          echo "Build variant: ${build_variant}"
+          echo "GitHub environment: ${environment_name}"
+
+      - name: Prepare signing
+        id: signing
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          REQUIRE_RELEASE_SIGNING: ${{ inputs.require_release_signing }}
+          SIGN_DEBUG_INPUT: ${{ inputs.sign_debug_with_release_key }}
+        run: |
+          set +x
+          set -euo pipefail
+
+          variant="${BUILD_VARIANT:-release}"
+          require_release="${REQUIRE_RELEASE_SIGNING:-true}"
+          sign_debug_input="${SIGN_DEBUG_INPUT:-true}"
+          environment_name="${RELEASE_ENVIRONMENT:-release}"
+          if [ -z "$environment_name" ]; then
+            environment_name="release"
+          fi
+
+          keystore_file=""
+          signing_active="false"
+          effective_variant="$variant"
+          signing_status=""
+          sign_debug_with_key="false"
+
+          need_signing="true"
+          if [ "$variant" = "debug" ] && [ "$sign_debug_input" != "true" ]; then
+            need_signing="false"
+          fi
+
+          missing=()
+          [ -n "${ANDROID_KEYSTORE_BASE64:-}" ] || missing+=("ANDROID_KEYSTORE_BASE64")
+          [ -n "${ANDROID_KEYSTORE_PASSWORD:-}" ] || missing+=("ANDROID_KEYSTORE_PASSWORD")
+          [ -n "${ANDROID_KEY_ALIAS:-}" ] || missing+=("ANDROID_KEY_ALIAS")
+
+          if [ "$need_signing" = "true" ] && [ "${#missing[@]}" -eq 0 ]; then
+            if [ -z "${ANDROID_KEY_PASSWORD:-}" ]; then
+              echo "::notice::ANDROID_KEY_PASSWORD is empty; reusing ANDROID_KEYSTORE_PASSWORD (PKCS12-compatible keystores)."
+            fi
+
+            keystore_file="$RUNNER_TEMP/keystore.jks"
+            rm -f "$keystore_file" "$RUNNER_TEMP/signing-init.gradle"
+
+            if ! printf '%s' "$ANDROID_KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$keystore_file"; then
+              rm -f "$keystore_file"
+              echo "::error::Failed to base64-decode ANDROID_KEYSTORE_BASE64."
+              exit 1
+            fi
+            if [ ! -s "$keystore_file" ]; then
+              rm -f "$keystore_file"
+              echo "::error::Decoded keystore is empty. Verify ANDROID_KEYSTORE_BASE64 in Settings -> Environments -> ${environment_name}."
+              exit 1
+            fi
+            if ! keytool -list -keystore "$keystore_file" \
+                -storepass:env ANDROID_KEYSTORE_PASSWORD \
+                -alias "$ANDROID_KEY_ALIAS" >/dev/null 2>&1; then
+              rm -f "$keystore_file"
+              echo "::error::Keystore validation failed. Verify ANDROID_KEYSTORE_PASSWORD and ANDROID_KEY_ALIAS in Settings -> Environments -> ${environment_name}."
+              exit 1
+            fi
+
+            cat > "$RUNNER_TEMP/signing-init.gradle" <<'GRADLE'
+          def keystoreFile = System.getenv("KEYSTORE_FILE")
+          def storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+          def keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+          def keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+          if (keyPassword == null || keyPassword.isEmpty()) {
+              keyPassword = storePassword
+          }
+          def signDebug = System.getenv("SIGN_DEBUG_WITH_RELEASE_KEY") == "true"
+
+          gradle.projectsLoaded {
+              gradle.rootProject.allprojects { project ->
+                  project.plugins.withId("com.android.application") {
+                      def androidExt = project.extensions.findByName("android")
+                      if (androidExt == null || keystoreFile == null || keystoreFile.isEmpty()) {
+                          return
+                      }
+                      def signingConfig = androidExt.signingConfigs.maybeCreate("release")
+                      signingConfig.storeFile = new File(keystoreFile)
+                      signingConfig.storePassword = storePassword
+                      signingConfig.keyAlias = keyAlias
+                      signingConfig.keyPassword = keyPassword
+
+                      androidExt.buildTypes.maybeCreate("release").signingConfig = signingConfig
+                      if (signDebug) {
+                          androidExt.buildTypes.maybeCreate("debug").signingConfig = signingConfig
+                      }
+                      project.logger.lifecycle(
+                          "[release-signing] Configured CI signing for build types: release" + (signDebug ? ", debug" : "")
+                      )
+                  }
+              }
+          }
+          GRADLE
+
+            signing_active="true"
+            if [ "$variant" = "debug" ]; then
+              sign_debug_with_key="true"
+              signing_status="Debug (signed with release keystore)"
+            elif [ "$variant" = "both" ]; then
+              if [ "$sign_debug_input" = "true" ]; then
+                sign_debug_with_key="true"
+                signing_status="Release-signed (release) + Debug (signed with release keystore)"
+              else
+                sign_debug_with_key="false"
+                signing_status="Release-signed (release) + Debug-signed fallback (default Android debug key)"
+              fi
+            else
+              signing_status="Release-signed"
+            fi
+            echo "::notice::Keystore decoded and validated; release-keystore signing will be applied."
+          elif [ "$need_signing" = "true" ]; then
+            missing_list="$(IFS=', '; echo "${missing[*]}")"
+            if [ "$variant" != "debug" ] && [ "$require_release" = "true" ]; then
+              echo "::error::Missing required signing secret(s): ${missing_list}. Configure them in Settings -> Environments -> ${environment_name} (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD), or set require_release_signing=false to explicitly allow a debug-signed fallback."
+              exit 1
+            fi
+            echo "::warning::Signing secret(s) missing (${missing_list}); falling back to default Android debug signing for a debug APK."
+            effective_variant="debug"
+            signing_status="Debug-signed fallback (default Android debug key)"
+          else
+            echo "::notice::sign_debug_with_release_key is false; using default Android debug signing for the debug APK."
+            effective_variant="debug"
+            signing_status="Debug-signed fallback (default Android debug key)"
+          fi
+
+          {
+            echo "KEYSTORE_FILE=${keystore_file}"
+            echo "SIGNING_ACTIVE=${signing_active}"
+            echo "EFFECTIVE_BUILD_VARIANT=${effective_variant}"
+            echo "SIGNING_STATUS=${signing_status}"
+            echo "SIGN_DEBUG_WITH_RELEASE_KEY=${sign_debug_with_key}"
+          } >> "$GITHUB_ENV"
+
+          echo "Signing preparation complete: effective_variant=${effective_variant}, signing_active=${signing_active}"
+
+      - name: Build APK(s)
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          chmod +x ./gradlew
+
+          variant="${EFFECTIVE_BUILD_VARIANT:-release}"
+          tasks=()
+          case "$variant" in
+            release) tasks+=(:app:assembleRelease) ;;
+            debug) tasks+=(:app:assembleDebug) ;;
+            both) tasks+=(:app:assembleRelease :app:assembleDebug) ;;
+            *)
+              echo "::error::Unsupported effective build variant: ${variant}"
+              exit 1
+              ;;
+          esac
+
+          gradle_args=(--no-daemon --stacktrace --console=plain)
+          if [ "${SIGNING_ACTIVE:-false}" = "true" ]; then
+            if [ ! -f "$RUNNER_TEMP/signing-init.gradle" ]; then
+              echo "::error::Signing was marked active but $RUNNER_TEMP/signing-init.gradle is missing."
+              exit 1
+            fi
+            gradle_args+=(--init-script "$RUNNER_TEMP/signing-init.gradle")
+          fi
+
+          ./gradlew "${gradle_args[@]}" "${tasks[@]}"
+
+      - name: Stage, verify and checksum APKs
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          version_tag="${VERSION_TAG:?VERSION_TAG is required}"
+          safe_tag="$(printf '%s' "$version_tag" | LC_ALL=C tr -c 'A-Za-z0-9._+-' '-')"
+          effective_variant="${EFFECTIVE_BUILD_VARIANT:-release}"
+          signing_active="${SIGNING_ACTIVE:-false}"
+          sign_debug_expected="${SIGN_DEBUG_WITH_RELEASE_KEY:-false}"
+          if [ "$signing_active" != "true" ]; then
+            sign_debug_expected="false"
+          fi
+
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          if [ ! -d "$sdk_root/build-tools" ]; then
+            echo "::error::Android SDK build-tools directory not found under $sdk_root."
+            exit 1
+          fi
+          apksigner="$(find "$sdk_root/build-tools" -maxdepth 2 -type f -name apksigner | sort -V | tail -n 1)"
+          if [ -z "$apksigner" ] || [ ! -x "$apksigner" ]; then
+            echo "::error::apksigner not found under $sdk_root/build-tools."
+            exit 1
+          fi
+          echo "Using apksigner: ${apksigner}"
+
+          assets_dir="$RUNNER_TEMP/release-assets"
+          rm -rf "$assets_dir"
+          mkdir -p "$assets_dir"
+          asset_meta="$RUNNER_TEMP/asset-meta.tsv"
+          : > "$asset_meta"
+
+          mapfile -t apk_files < <(
+            find app/build/outputs/apk -type f -name '*.apk' \
+              ! -name '*-unsigned.apk' ! -name '*-unaligned.apk' 2>/dev/null | sort
+          )
+          if [ "${#apk_files[@]}" -eq 0 ]; then
+            echo "::error::No signed APK files found under app/build/outputs/apk (unsigned/unaligned outputs are ignored)."
+            exit 1
+          fi
+
+          seen_release="false"
+          seen_debug="false"
+          release_cert_sha=""
+          any_cert_sha=""
+          declare -A staged_names=()
+
+          for apk in "${apk_files[@]}"; do
+            lower="$(printf '%s' "$apk" | tr '[:upper:]' '[:lower:]')"
+            case "$lower" in
+              */release/*|*-release.apk) variant="release" ;;
+              */debug/*|*-debug.apk) variant="debug" ;;
+              *) continue ;;
+            esac
+
+            case "$effective_variant" in
+              release) [ "$variant" = "release" ] || continue ;;
+              debug) [ "$variant" = "debug" ] || continue ;;
+              both) ;;
+            esac
+
+            base="$(basename "$apk")"
+            stem="${base%.apk}"
+            stem="${stem%-unsigned}"
+            abi_suffix=""
+            if [[ "$stem" == *"-${variant}" ]]; then
+              prefix="${stem%-${variant}}"
+              if [ "$prefix" = "app" ] || [ -z "$prefix" ]; then
+                abi_suffix=""
+              elif [[ "$prefix" == app-* ]]; then
+                abi_suffix="${prefix#app-}"
+              else
+                abi_suffix="$prefix"
+              fi
+            fi
+            if [ "$abi_suffix" = "universal" ]; then
+              abi_suffix=""
+            fi
+            abi_suffix="$(printf '%s' "$abi_suffix" | LC_ALL=C tr -c 'A-Za-z0-9._-' '-')"
+
+            if [ -n "$abi_suffix" ]; then
+              staged_name="Wirecat-${safe_tag}-${variant}-${abi_suffix}.apk"
+            else
+              staged_name="Wirecat-${safe_tag}-${variant}.apk"
+            fi
+
+            if [ -n "${staged_names[$staged_name]:-}" ]; then
+              echo "::error::Duplicate staged APK name '${staged_name}' from '${apk}' and '${staged_names[$staged_name]}'."
+              exit 1
+            fi
+            staged_names[$staged_name]="$apk"
+
+            verify_output="$("$apksigner" verify --verbose --print-certs "$apk" 2>&1)" || {
+              printf '%s\n' "$verify_output"
+              echo "::error::apksigner verification failed for ${apk}."
+              exit 1
+            }
+            signer_dn="$(printf '%s\n' "$verify_output" | sed -n 's/^Signer #[0-9]* certificate DN: //p' | head -n 1)"
+            cert_sha="$(printf '%s\n' "$verify_output" | sed -n 's/^Signer #[0-9]* certificate SHA-256 digest: //p' | head -n 1)"
+            if [ -z "$signer_dn" ] || [ -z "$cert_sha" ]; then
+              printf '%s\n' "$verify_output"
+              echo "::error::Could not extract signer DN or certificate SHA-256 for ${apk}."
+              exit 1
+            fi
+
+            case "$signer_dn" in
+              *"CN=Android Debug"*) is_android_debug_key="true" ;;
+              *) is_android_debug_key="false" ;;
+            esac
+
+            expects_release_key="false"
+            if [ "$variant" = "release" ]; then
+              expects_release_key="true"
+            elif [ "$variant" = "debug" ] && [ "$sign_debug_expected" = "true" ]; then
+              expects_release_key="true"
+            fi
+
+            if [ "$expects_release_key" = "true" ]; then
+              if [ "$is_android_debug_key" = "true" ]; then
+                echo "::error::${apk} is signed with the Android debug key (CN=Android Debug), but it must be signed with the release keystore."
+                exit 1
+              fi
+              if [ -z "$release_cert_sha" ]; then
+                release_cert_sha="$cert_sha"
+              elif [ "$release_cert_sha" != "$cert_sha" ]; then
+                echo "::error::Signer certificate mismatch across release-signed APKs (${release_cert_sha} vs ${cert_sha})."
+                exit 1
+              fi
+              if [ "$variant" = "release" ]; then
+                signing_label="Release-signed"
+                seen_release="true"
+              else
+                signing_label="Debug (signed with release keystore)"
+                seen_debug="true"
+              fi
+            else
+              signing_label="Debug-signed fallback (default Android debug key)"
+              seen_debug="true"
+            fi
+
+            if [ -z "$any_cert_sha" ]; then
+              any_cert_sha="$cert_sha"
+            fi
+
+            staged_path="$assets_dir/$staged_name"
+            cp "$apk" "$staged_path"
+            apk_sha="$(sha256sum "$staged_path" | awk '{print $1}')"
+            size_bytes="$(stat -c %s "$staged_path")"
+            clean_dn="$(printf '%s' "$signer_dn" | tr -d '\t\r\n')"
+            printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+              "$staged_name" "$variant" "$size_bytes" "$apk_sha" "$cert_sha" "$clean_dn" "$signing_label" >> "$asset_meta"
+            echo "Verified ${staged_name}: variant=${variant}, size=${size_bytes}, cert SHA-256=${cert_sha}, signer=${signer_dn}"
+          done
+
+          if [ "$effective_variant" = "release" ] && [ "$seen_release" != "true" ]; then
+            echo "::error::No verified release APK was produced."
+            exit 1
+          fi
+          if [ "$effective_variant" = "debug" ] && [ "$seen_debug" != "true" ]; then
+            echo "::error::No verified debug APK was produced."
+            exit 1
+          fi
+          if [ "$effective_variant" = "both" ] && { [ "$seen_release" != "true" ] || [ "$seen_debug" != "true" ]; }; then
+            echo "::error::Both release and debug APKs were expected, but one variant is missing."
+            exit 1
+          fi
+
+          (
+            cd "$assets_dir"
+            sha256sum ./*.apk > SHA256SUMS.txt
+          )
+
+          signing_cert_sha="${release_cert_sha:-$any_cert_sha}"
+          {
+            echo "RELEASE_ASSETS_DIR=${assets_dir}"
+            echo "ASSET_META_FILE=${asset_meta}"
+            echo "SIGNING_CERT_SHA256=${signing_cert_sha}"
+          } >> "$GITHUB_ENV"
+
+          echo "Staged release assets:"
+          ls -lh "$assets_dir"
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: wirecat-apk-${{ github.run_number }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/release-assets/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Generate changelog
+        shell: bash
+        run: |
+          set -euo pipefail
+          export BASE_REF="${COMPARE_REF:-}"
+          export CHANGELOG_FILE="$RUNNER_TEMP/changelog.md"
+          python3 .github/scripts/generate_changelog.py --output "$CHANGELOG_FILE"
+          echo "CHANGELOG_FILE=${CHANGELOG_FILE}" >> "$GITHUB_ENV"
+          echo "----- Changelog preview -----"
+          head -n 80 "$CHANGELOG_FILE"
+
+      - name: Publish GitHub Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          : "${VERSION_TAG:?VERSION_TAG is required}"
+          : "${RELEASE_TITLE:?RELEASE_TITLE is required}"
+          changelog_file="${CHANGELOG_FILE:-$RUNNER_TEMP/changelog.md}"
+          assets_dir="${RELEASE_ASSETS_DIR:-$RUNNER_TEMP/release-assets}"
+          prerelease="${PRERELEASE:-false}"
+
+          mapfile -t asset_files < <(
+            find "$assets_dir" -maxdepth 1 -type f \( -name '*.apk' -o -name 'SHA256SUMS.txt' \) | sort
+          )
+          if [ "${#asset_files[@]}" -eq 0 ]; then
+            echo "::error::No staged release assets found in ${assets_dir}."
+            exit 1
+          fi
+
+          if gh release view "$VERSION_TAG" >/dev/null 2>&1; then
+            echo "Release ${VERSION_TAG} already exists; uploading assets with --clobber and updating metadata."
+            gh release upload "$VERSION_TAG" "${asset_files[@]}" --clobber
+            gh release edit "$VERSION_TAG" \
+              --title "$RELEASE_TITLE" \
+              --notes-file "$changelog_file" \
+              --prerelease="$prerelease"
+          else
+            create_args=(--title "$RELEASE_TITLE" --notes-file "$changelog_file" --prerelease="$prerelease")
+            if git rev-parse -q --verify "refs/tags/${VERSION_TAG}" >/dev/null 2>&1; then
+              echo "Tag ${VERSION_TAG} already exists; creating release for the existing tag."
+            else
+              create_args+=(--target "$GITHUB_SHA")
+            fi
+            gh release create "$VERSION_TAG" "${asset_files[@]}" "${create_args[@]}"
+          fi
+
+          release_url=""
+          for _ in 1 2 3; do
+            release_url="$(gh release view "$VERSION_TAG" --json url --jq .url 2>/dev/null || true)"
+            if [ -n "$release_url" ]; then
+              break
+            fi
+            sleep 2
+          done
+          if [ -z "$release_url" ]; then
+            release_url="https://github.com/${GITHUB_REPOSITORY}/releases/tag/${VERSION_TAG}"
+          fi
+          echo "RELEASE_URL=${release_url}" >> "$GITHUB_ENV"
+          echo "Published release: ${release_url}"
+
+      - name: Write job summary
+        if: always()
+        shell: bash
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          {
+            echo "## Wirecat Android Release"
+            echo ""
+            echo "| Field | Value |"
+            echo "| --- | --- |"
+            echo "| Build status | ${JOB_STATUS:-unknown} |"
+            echo "| GitHub environment | ${RELEASE_ENVIRONMENT:-N/A} |"
+            echo "| Version tag | \`${VERSION_TAG:-N/A}\` |"
+            echo "| Build variant | ${BUILD_VARIANT:-N/A} → ${EFFECTIVE_BUILD_VARIANT:-N/A} |"
+            echo "| Signing status | ${SIGNING_STATUS:-N/A} |"
+            echo "| Signing certificate SHA-256 | \`${SIGNING_CERT_SHA256:-N/A}\` |"
+            echo "| App version | ${VERSION_NAME:-N/A} (versionCode ${VERSION_CODE:-N/A}) |"
+            if [ -n "${RELEASE_URL:-}" ]; then
+              echo "| Release | [${RELEASE_URL}](${RELEASE_URL}) |"
+            fi
+            echo ""
+            if [ -n "${ASSET_META_FILE:-}" ] && [ -f "${ASSET_META_FILE}" ]; then
+              echo "### Uploaded assets"
+              echo ""
+              echo "| Asset | Variant | Size (bytes) | APK SHA-256 | Signing |"
+              echo "| --- | --- | ---: | --- | --- |"
+              while IFS=$'\t' read -r filename variant size sha _cert _dn label; do
+                [ -n "$filename" ] || continue
+                echo "| \`${filename}\` | ${variant} | ${size} | \`${sha}\` | ${label} |"
+              done < "$ASSET_META_FILE"
+              echo ""
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Clean up temporary signing material
+        if: always()
+        shell: bash
+        run: |
+          rm -f "$RUNNER_TEMP/keystore.jks" "$RUNNER_TEMP/signing-init.gradle"
+          echo "Removed temporary keystore and signing init script."
