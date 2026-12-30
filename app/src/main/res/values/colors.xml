@@ -12,6 +12,15 @@
     <color name="wc_accent_gradient_start">#5B8CFF</color>
     <color name="wc_accent_gradient_end">#8B5CF6</color>
 
+    <!-- Live traffic chart -->
+    <color name="wc_chart_download_start">#38BDF8</color>
+    <color name="wc_chart_download_end">#4F8CFF</color>
+    <color name="wc_chart_upload_start">#F59E0B</color>
+    <color name="wc_chart_upload_end">#FB923C</color>
+    <color name="wc_chart_surface_start">#1B2436</color>
+    <color name="wc_chart_surface_end">#111825</color>
+    <color name="wc_chart_stroke">#29FFFFFF</color>
+
     <!-- Per-tab identity accents (used for the header icon chip + nav pill on each tab) -->
     <color name="wc_tab_home">#5B8CFF</color>
     <color name="wc_tab_logs">#22C3A6</color>

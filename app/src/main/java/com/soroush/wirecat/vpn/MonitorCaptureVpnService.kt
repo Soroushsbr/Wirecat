@@ -63,7 +63,7 @@ class MonitorCaptureVpnService : VpnService() {
         if (vpnInterface != null) return
 
         val builder = Builder()
-            .setSession(getString(R.string.app_name) + " Monitor Capture")
+            .setSession(getString(R.string.capture_vpn_session_name, getString(R.string.app_name)))
             .addAddress(TUN_ADDRESS, 32)
             .addRoute("0.0.0.0", 0)
             .addDnsServer("8.8.8.8")
@@ -319,7 +319,7 @@ class MonitorCaptureVpnService : VpnService() {
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle(getString(R.string.app_name))
             .setContentText(getString(R.string.capture_notification_text))
-            .setSmallIcon(android.R.drawable.stat_sys_download)
+            .setSmallIcon(R.drawable.ic_stat_wirecat)
             .setOngoing(true)
             .setContentIntent(openIntent)
             .build()

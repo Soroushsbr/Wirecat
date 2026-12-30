@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Wirecat</string>
+    <string name="app_name" translatable="false">Wirecat</string>
 
     <string name="start_monitoring">Start</string>
     <string name="stop_monitoring">Stop</string>
@@ -17,14 +17,25 @@
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_language">Language</string>
-    <string name="language_english">English</string>
-    <string name="language_persian">فارسی</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_persian" translatable="false">فارسی</string>
+    <string name="language_indonesian" translatable="false">Bahasa Indonesia</string>
+    <string name="language_spanish" translatable="false">Español</string>
+    <string name="language_chinese_simplified" translatable="false">简体中文</string>
+    <string name="language_arabic" translatable="false">العربية</string>
+    <string name="language_portuguese_brazil" translatable="false">Português (Brasil)</string>
+    <string name="language_russian" translatable="false">Русский</string>
+    <string name="language_french" translatable="false">Français</string>
+    <string name="language_german" translatable="false">Deutsch</string>
+    <string name="language_hindi" translatable="false">हिन्दी</string>
+    <string name="language_japanese" translatable="false">日本語</string>
     <string name="settings_privacy_policy">Privacy policy</string>
     <string name="settings_donate">Support the developer</string>
     <string name="settings_history">History</string>
     <string name="settings_capture_packets">Capture packets while monitoring</string>
     <string name="settings_capture_packets_desc">Records detailed network traffic - both sent and received, for every app - instead of only usage totals. Requires the VPN permission and may reduce connection speed while active, so it\'s off by default. Turn this on before pressing Start on the Home screen.</string>
     <string name="capture_notification_text">Packet capture running</string>
+    <string name="capture_vpn_session_name">%1$s Monitor Capture</string>
     <string name="capture_conflict_tunnel">Tunnel is blocking apps right now. Turn Tunnel off first - Android only allows one VPN connection at a time.</string>
     <string name="tunnel_conflict_capture">Packet capture is running on the Home screen right now. Stop monitoring first - Android only allows one VPN connection at a time.</string>
     <string name="splash_loading">Loading\u2026</string>
@@ -71,6 +82,21 @@
     <string name="status_idle">Idle</string>
     <string name="status_with_capture">%1$s \u2022 Capturing packets</string>
     <string name="session_time_format">Session: %1$s</string>
+    <string name="home_per_app_usage">Per-app usage</string>
+    <string name="home_start_hint">Press Start to begin monitoring data usage</string>
+    <string name="live_traffic_title">Live Traffic</string>
+    <string name="live_traffic_window">30s window</string>
+    <string name="traffic_download">Download</string>
+    <string name="traffic_upload">Upload</string>
+    <string name="traffic_peak_download">Peak Download (%1$s)</string>
+    <string name="traffic_idle_hint">Start monitoring to see live traffic</string>
+    <string name="traffic_waiting_hint">Waiting for traffic data</string>
+    <string name="traffic_axis_30s" translatable="false">-30s</string>
+    <string name="traffic_axis_15s" translatable="false">-15s</string>
+    <string name="traffic_axis_now">Now</string>
+    <string name="traffic_tooltip_download">Download: %1$s</string>
+    <string name="traffic_tooltip_upload">Upload: %1$s</string>
+    <string name="traffic_tooltip_time">Time: %1$s</string>
     <string name="monitor_notification_text">Monitoring \u2022 %1$s</string>
     <string name="monitor_channel_name">Monitoring</string>
     <string name="tunnel_channel_name">Tunnel</string>
@@ -79,7 +105,7 @@
     <string name="usage_percent_format">%1$d%%</string>
     <string name="usage_summary_format">%1$s \u2022 %2$s</string>
 
-    <string name="donate_url">https://sibmo.ir/soroushsbr</string>
+    <string name="donate_url" translatable="false">https://sibmo.ir/soroushsbr</string>
 
     <string name="history_title">History</string>
     <string name="history_empty">No saved sessions yet.</string>

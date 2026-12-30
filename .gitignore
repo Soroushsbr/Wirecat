@@ -17,5 +17,7 @@
 *.jks
 *.keystore
 keystore.properties
+*.b64
+*-signing.properties
 
 app/release/

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start_monitoring">शुरू करें</string>
+    <string name="stop_monitoring">रोकें</string>
+    <string name="total_usage">कुल उपयोग</string>
+    <string name="session_time">सत्र समय</string>
+
+    <string name="nav_home">होम</string>
+    <string name="nav_logs">लॉग</string>
+    <string name="nav_tunnel">टनल</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_theme">थीम</string>
+    <string name="settings_theme_dark">डार्क</string>
+    <string name="settings_theme_light">लाइट</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_privacy_policy">गोपनीयता नीति</string>
+    <string name="settings_donate">डेवलपर को सहयोग करें</string>
+    <string name="settings_history">इतिहास</string>
+    <string name="settings_capture_packets">निगरानी के दौरान पैकेट कैप्चर करें</string>
+    <string name="settings_capture_packets_desc">केवल उपयोग के कुल आंकड़ों के बजाय हर ऐप के भेजे और प्राप्त किए गए विस्तृत नेटवर्क ट्रैफ़िक को रिकॉर्ड करता है। इसके लिए VPN अनुमति आवश्यक है और सक्रिय रहने पर कनेक्शन की गति कम हो सकती है, इसलिए यह डिफ़ॉल्ट रूप से बंद है। होम स्क्रीन पर “शुरू करें” दबाने से पहले इसे चालू करें।</string>
+    <string name="capture_notification_text">पैकेट कैप्चर चल रहा है</string>
+    <string name="capture_vpn_session_name">%1$s निगरानी कैप्चर</string>
+    <string name="capture_conflict_tunnel">टनल अभी ऐप्स को ब्लॉक कर रहा है। पहले टनल बंद करें - Android एक समय में केवल एक VPN कनेक्शन की अनुमति देता है।</string>
+    <string name="tunnel_conflict_capture">होम स्क्रीन पर अभी पैकेट कैप्चर चल रहा है। पहले निगरानी रोकें - Android एक समय में केवल एक VPN कनेक्शन की अनुमति देता है।</string>
+    <string name="splash_loading">लोड हो रहा है\u2026</string>
+    <string name="version_format">v%1$s</string>
+
+    <string name="log_title">लॉग</string>
+    <string name="log_empty">अभी कोई पैकेट नहीं। ब्लॉक किया गया ट्रैफ़िक यहाँ देखने के लिए टनल (सेटिंग्स में पैकेट कैप्चर के साथ) चालू करें।</string>
+    <string name="log_no_matches">आपकी खोज से कोई पैकेट मेल नहीं खाता।</string>
+    <string name="log_search_hint">ऐप, प्रोटोकॉल या पते से खोजें</string>
+    <string name="log_direction_sent">भेजा गया</string>
+    <string name="log_direction_received">प्राप्त</string>
+    <string name="log_direction_blocked">ब्लॉक किया गया</string>
+    <string name="log_direction_with_app">%1$s \u2022 %2$s</string>
+    <string name="log_field_source">स्रोत: %1$s</string>
+    <string name="log_field_destination">गंतव्य: %1$s</string>
+    <string name="log_field_protocol">प्रोटोकॉल: %1$s</string>
+    <string name="log_field_ip_version">IP संस्करण: %1$s</string>
+    <string name="log_field_direction">दिशा: %1$s</string>
+    <string name="log_field_size">आकार: %1$s</string>
+    <string name="log_field_app">ऐप: %1$s</string>
+    <string name="log_field_time">समय: %1$s</string>
+    <string name="unknown">अज्ञात</string>
+    <string name="unknown_source_destination">अज्ञात स्रोत/गंतव्य</string>
+    <string name="bytes_format">%1$d बाइट्स</string>
+    <string name="direction_sent_detail">भेजा गया (डिवाइस \u2192 गंतव्य)</string>
+    <string name="direction_received_detail">प्राप्त (गंतव्य \u2192 डिवाइस)</string>
+    <string name="direction_blocked_detail">ब्लॉक किया गया (डिवाइस से कभी नहीं गया)</string>
+
+    <string name="tunnel_title">टनल</string>
+    <string name="tunnel_subtitle">चयनित ऐप्स के लिए इंटरनेट एक्सेस ब्लॉक करें</string>
+    <string name="tunnel_start">टनल शुरू करें</string>
+    <string name="tunnel_stop">टनल रोकें</string>
+    <string name="tunnel_vpn_notice">टनल आपके चुने हुए ऐप्स को ब्लॉक करने के लिए Android के स्थानीय VPN इंटरफ़ेस का उपयोग करता है। Android पर एक समय में केवल एक VPN सक्रिय हो सकता है, इसलिए टनल चालू रहने पर अन्य VPN ऐप्स रुके रहेंगे। दूसरा VPN ऐप उपयोग करने के लिए टनल बंद करें।</string>
+    <string name="tunnel_search_hint">ऐप्स खोजें</string>
+
+    <string name="permission_usage_access_title">उपयोग पहुँच आवश्यक है</string>
+    <string name="permission_usage_access_body">प्रत्येक ऐप कितना डेटा उपयोग करता है, यह पढ़ने के लिए Wirecat को उपयोग पहुँच अनुमति चाहिए। अगली स्क्रीन पर Wirecat के लिए इसे सक्षम करें।</string>
+    <string name="permission_notifications_title">सूचनाएँ</string>
+    <string name="permission_notifications_body">Android की आवश्यकता के अनुसार, Wirecat निगरानी चलने के दौरान एक स्थायी सूचना दिखाता है।</string>
+    <string name="grant_permission">अनुमति दें</string>
+    <string name="not_now">अभी नहीं</string>
+    <string name="no_network_message">निगरानी शुरू करने से पहले Wi-Fi या मोबाइल डेटा से कनेक्ट करें।</string>
+    <string name="status_monitoring">निगरानी</string>
+    <string name="status_idle">निष्क्रिय</string>
+    <string name="status_with_capture">%1$s \u2022 पैकेट कैप्चर हो रहा है</string>
+    <string name="session_time_format">सत्र: %1$s</string>
+    <string name="home_per_app_usage">प्रति-ऐप उपयोग</string>
+    <string name="home_start_hint">डेटा उपयोग की निगरानी के लिए “शुरू करें” दबाएँ</string>
+    <string name="live_traffic_title">लाइव ट्रैफ़िक</string>
+    <string name="live_traffic_window">30 सेकंड विंडो</string>
+    <string name="traffic_download">डाउनलोड</string>
+    <string name="traffic_upload">अपलोड</string>
+    <string name="traffic_peak_download">अधिकतम डाउनलोड (%1$s)</string>
+    <string name="traffic_idle_hint">लाइव ट्रैफ़िक देखने के लिए निगरानी शुरू करें</string>
+    <string name="traffic_waiting_hint">ट्रैफ़िक डेटा की प्रतीक्षा है</string>
+    <string name="traffic_axis_now">अभी</string>
+    <string name="traffic_tooltip_download">डाउनलोड: %1$s</string>
+    <string name="traffic_tooltip_upload">अपलोड: %1$s</string>
+    <string name="traffic_tooltip_time">समय: %1$s</string>
+    <string name="monitor_notification_text">निगरानी \u2022 %1$s</string>
+    <string name="monitor_channel_name">निगरानी</string>
+    <string name="tunnel_channel_name">टनल</string>
+    <string name="capture_channel_name">पैकेट कैप्चर</string>
+    <string name="usage_percent_lt_one">&lt;1%</string>
+    <string name="usage_percent_format">%1$d%%</string>
+    <string name="usage_summary_format">%1$s \u2022 %2$s</string>
+
+    <string name="history_title">इतिहास</string>
+    <string name="history_empty">अभी कोई सहेजा गया सत्र नहीं।</string>
+    <string name="history_delete_one">सत्र हटाएँ</string>
+    <string name="history_delete_one_confirm">क्या यह सहेजा गया सत्र और इसके लॉग हटाएँ? इसे पूर्ववत नहीं किया जा सकता।</string>
+    <string name="history_delete_all">सारा इतिहास हटाएँ</string>
+    <string name="history_delete_all_confirm">क्या सभी सहेजे गए सत्र और उनके लॉग हटाएँ? इसे पूर्ववत नहीं किया जा सकता।</string>
+    <string name="history_delete_confirm_yes">हटाएँ</string>
+    <string name="history_tab_data">डेटा उपयोग</string>
+    <string name="history_tab_logs">लॉग</string>
+    <string name="history_no_packets_monitor">इस सत्र के लिए पैकेट-स्तरीय लॉग नहीं हैं - निगरानी डेटा उपयोग को ट्रैक करती है, अलग-अलग पैकेट को नहीं। पैकेट लॉग रिकॉर्ड करने के लिए पैकेट कैप्चर चालू करके टनल का उपयोग करें।</string>
+    <string name="history_no_packets_tunnel">इस सत्र के लिए कोई पैकेट लॉग नहीं हुआ - चलने के दौरान सेटिंग्स में पैकेट कैप्चर बंद था।</string>
+    <string name="history_type_tunnel">टनल</string>
+    <string name="history_type_monitor">निगरानी</string>
+    <string name="history_packets_blocked">%1$d पैकेट ब्लॉक किए गए</string>
+    <string name="history_total_bytes">कुल: %1$s</string>
+    <string name="history_summary_full">%1$s \u2022 अवधि: %2$s \u2022 %3$d पैकेट लॉग किए गए</string>
+    <string name="history_summary_detail">%1$s \u2022 अवधि: %2$s</string>
+
+    <string name="privacy_policy_title">गोपनीयता नीति</string>
+    <string name="privacy_policy_body">Wirecat पूरी तरह आपके डिवाइस पर चलता है।\n\nडेटा उपयोग निगरानी: प्रति-ऐप डेटा उपयोग Android के अंतर्निहित उपयोग-पहुँच API से पढ़ा जाता है और कभी कहीं अपलोड नहीं किया जाता।\n\nटनल और पैकेट कैप्चर: जब आप टनल चालू करते हैं या \"निगरानी के दौरान पैकेट कैप्चर करें\" सक्षम करते हैं, तो Wirecat केवल अपने डिवाइस पर ट्रैफ़िक देखने और टनल के मामले में उसे ब्लॉक करने के लिए एक स्थानीय VPN इंटरफ़ेस बनाता है - कोई भी ट्रैफ़िक कभी किसी बाहरी सर्वर से नहीं भेजा जाता, और पैकेट की सामग्री न तो पढ़ी जाती है न ही संग्रहीत की जाती है, केवल प्रोटोकॉल, आकार, समय और किस ऐप से आया जैसा मेटाडेटा।\n\nसंग्रहण: सत्र इतिहास और पैकेट लॉग आपके डिवाइस पर ऐप के निजी संग्रहण में एक स्थानीय डेटाबेस में सहेजे जाते हैं। कुछ भी सिंक या किसी सर्वर पर बैकअप नहीं किया जाता, और आप किसी भी समय इतिहास स्क्रीन से इसमें से कुछ भी या सब कुछ हटा सकते हैं।\n\nदान: दान लिंक आपके ब्राउज़र में एक बाहरी पृष्ठ खोलता है; Wirecat उसमें शामिल नहीं है और आपके द्वारा वहाँ दी गई कोई भी जानकारी नहीं देखता।\n\nआपके द्वारा खोले जाने वाले दान लिंक के अलावा, Wirecat कोई अन्य नेटवर्क कनेक्शन नहीं करता और आपका व्यक्तिगत डेटा एकत्र, प्रसारित या बेचता नहीं है।</string>
+</resources>
