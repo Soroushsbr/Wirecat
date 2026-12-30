@@ -319,7 +319,7 @@ class MonitorCaptureVpnService : VpnService() {
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle(getString(R.string.app_name))
             .setContentText(getString(R.string.capture_notification_text))
-            .setSmallIcon(android.R.drawable.stat_sys_download)
+            .setSmallIcon(R.drawable.ic_stat_wirecat)
             .setOngoing(true)
             .setContentIntent(openIntent)
             .build()

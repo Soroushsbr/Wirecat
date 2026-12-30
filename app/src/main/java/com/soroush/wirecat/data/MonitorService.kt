@@ -142,7 +142,7 @@ class MonitorService : Service() {
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle(getString(R.string.app_name))
             .setContentText(getString(R.string.monitor_notification_text, FormatUtils.formatBytes(totalBytes)))
-            .setSmallIcon(android.R.drawable.stat_sys_download)
+            .setSmallIcon(R.drawable.ic_stat_wirecat)
             .setOngoing(true)
             .setContentIntent(openIntent)
             .addAction(0, getString(R.string.stop_monitoring), stopIntent)
